@@ -1,0 +1,118 @@
+---
+// Páginas de texto (Termos, Privacidade): leitura confortável, mesma identidade.
+import Base from "./Base.astro";
+interface Props {
+  titulo: string;
+  descricao: string;
+  caminho: string;
+  semIndexar?: boolean;
+}
+const { titulo, descricao, caminho, semIndexar = false } = Astro.props;
+---
+<Base titulo={titulo} descricao={descricao} caminho={caminho} semIndexar={semIndexar} flutuante={false}>
+  <article class="doc container">
+    <a class="doc__voltar" href="/">← Voltar ao início</a>
+    <slot />
+  </article>
+</Base>
+
+<style>
+  .doc {
+    max-width: calc(760px + var(--gutter) * 2);
+    padding-top: calc(var(--header-h) + 40px);
+    padding-bottom: 96px;
+    color: #c6ced6;
+  }
+  .doc__voltar {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    margin-bottom: 24px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: var(--aco-claro);
+  }
+  .doc :global(h1) {
+    margin: 0 0 12px;
+    font-family: var(--f-titulo);
+    font-weight: 400;
+    font-size: clamp(2.6rem, 10vw, 4.4rem);
+    line-height: 0.95;
+    text-transform: uppercase;
+    color: var(--branco);
+  }
+  .doc :global(h2) {
+    margin: 48px 0 12px;
+    font-family: var(--f-titulo);
+    font-weight: 400;
+    font-size: clamp(1.8rem, 6vw, 2.4rem);
+    line-height: 1;
+    letter-spacing: 0.01em;
+    text-transform: uppercase;
+    color: var(--branco);
+  }
+  .doc :global(p),
+  .doc :global(li) {
+    font-size: 1rem;
+    line-height: 1.7;
+  }
+  .doc :global(strong) {
+    color: var(--branco);
+    font-weight: 600;
+  }
+  .doc :global(ul),
+  .doc :global(ol) {
+    padding-left: 1.3em;
+  }
+  .doc :global(li) {
+    margin-bottom: 6px;
+  }
+  .doc :global(li::marker) {
+    color: var(--brasa);
+  }
+  .doc :global(a) {
+    color: var(--brasa);
+    text-underline-offset: 3px;
+  }
+  .doc :global(hr) {
+    border: 0;
+    border-top: 1px solid var(--aco-linha);
+    margin: 40px 0;
+  }
+  .doc :global(table) {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 18px 0;
+    font-size: 0.95rem;
+  }
+  .doc :global(th),
+  .doc :global(td) {
+    text-align: left;
+    padding: 12px 10px;
+    border-bottom: 1px solid var(--aco-linha);
+  }
+  .doc :global(th) {
+    font-size: 0.72rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--aco-claro);
+  }
+  .doc :global(td:last-child) {
+    white-space: nowrap;
+    color: var(--branco);
+  }
+  .doc :global(em) {
+    color: var(--aco-claro);
+  }
+  .doc :global(.aviso) {
+    margin: 0 0 28px;
+    padding: 14px 16px;
+    border-left: 2px solid var(--brasa);
+    background: rgba(255, 94, 26, 0.08);
+    color: var(--branco);
+    font-size: 0.92rem;
+  }
+</style>

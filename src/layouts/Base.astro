@@ -1,0 +1,108 @@
+---
+import "../styles/global.css";
+import Header from "../components/Header.astro";
+import Flutuante from "../components/Flutuante.astro";
+import Rodape from "../components/Rodape.astro";
+import { SITE, WHATSAPP_NUMERO } from "../data/site";
+
+interface Props {
+  titulo?: string;
+  descricao?: string;
+  caminho?: string;
+  semIndexar?: boolean;
+  flutuante?: boolean;
+}
+const {
+  titulo = SITE.titulo,
+  descricao = SITE.descricao,
+  caminho = Astro.url.pathname,
+  semIndexar = false,
+  flutuante = true,
+} = Astro.props;
+const canonica = new URL(caminho.replace(/\/$/, "") || "/", SITE.url).href;
+const og = new URL("/og.jpg", SITE.url).href;
+
+// Cloudflare Web Analytics (sem cookies). Preencher o token na publicação.
+const CF_ANALYTICS_TOKEN = "";
+
+const dados = {
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  name: SITE.nome,
+  url: SITE.url,
+  logo: new URL("/favicon-512.png", SITE.url).href,
+  image: og,
+  description: SITE.descricao,
+  slogan: SITE.slogan,
+  telephone: `+${WHATSAPP_NUMERO}`,
+  address: { "@type": "PostalAddress", addressLocality: SITE.cidade, addressRegion: SITE.uf, addressCountry: "BR" },
+  areaServed: { "@type": "Country", name: "Brasil" },
+  priceRange: "R$ 1.000",
+  availableChannel: { "@type": "ServiceChannel", serviceUrl: `https://wa.me/${WHATSAPP_NUMERO}`, name: "WhatsApp" },
+};
+---
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{titulo}</title>
+    <meta name="description" content={descricao} />
+    <link rel="canonical" href={canonica} />
+    {semIndexar && <meta name="robots" content="noindex" />}
+    <meta name="theme-color" content="#0F141A" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="format-detection" content="telephone=no" />
+
+    <link rel="preload" href="/fonts/bebas-neue-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/montserrat-latin-var.woff2" as="font" type="font/woff2" crossorigin />
+
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:site_name" content={SITE.nome} />
+    <meta property="og:title" content={titulo} />
+    <meta property="og:description" content={descricao} />
+    <meta property="og:url" content={canonica} />
+    <meta property="og:image" content={og} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Estúdio Forja: presença digital forjada para vender." />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <script type="application/ld+json" set:html={JSON.stringify(dados)} />
+
+    <!-- marca a página como "com JS" antes de pintar; se o script principal falhar, mostra tudo -->
+    <script is:inline>
+      document.documentElement.classList.add("js");
+      setTimeout(function () {
+        if (!window.__forjaOk) document.documentElement.classList.remove("js");
+      }, 3500);
+    </script>
+  </head>
+  <body>
+    <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+    <Header />
+    <main id="conteudo">
+      <slot />
+    </main>
+    <Rodape />
+    {flutuante && <Flutuante />}
+
+    <script>
+      import "../scripts/main.ts";
+    </script>
+    {CF_ANALYTICS_TOKEN && (
+      <script
+        is:inline
+        defer
+        src="https://static.cloudflareinsights.com/beacon.min.js"
+        data-cf-beacon={JSON.stringify({ token: CF_ANALYTICS_TOKEN })}
+      />
+    )}
+  </body>
+</html>

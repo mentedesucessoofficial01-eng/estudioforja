@@ -1,0 +1,27 @@
+---
+// Título em Bebas Neue. A palavra entre colchetes vira a palavra "em brasa".
+// Ex.: texto="Seu site pronto [ANTES] de você pagar."
+interface Props {
+  texto: string;
+  tag?: "h1" | "h2" | "h3" | "p";
+  tamanho?: "hero" | "secao" | "medio";
+  class?: string;
+  id?: string;
+  reveal?: string;
+  i?: number;
+}
+const { texto, tag: Tag = "h2", tamanho = "secao", class: cls = "", id, reveal, i } = Astro.props;
+const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+// a pontuação logo depois da palavra em brasa fica presa a ela (não cai sozinha na linha de baixo)
+const html = esc(texto).replace(
+  /\[([^\]]+)\]([.,!?:;]*)/g,
+  (_, w, p) => `<span class="junto"><span class="brasa" data-texto="${w}">${w}</span>${p}</span>`,
+);
+---
+<Tag
+  id={id}
+  class:list={["titulo", `titulo--${tamanho}`, cls]}
+  data-reveal={reveal}
+  style={i !== undefined ? `--i:${i}` : undefined}
+  set:html={html}
+/>

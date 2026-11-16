@@ -1,0 +1,46 @@
+---
+import IconeWhats from "./IconeWhats.astro";
+import { wa, MENSAGENS } from "../data/site";
+---
+<a class="flutuante" href={wa(MENSAGENS.geral)} data-flutuante data-wa="flutuante" aria-label="Falar no WhatsApp">
+  <IconeWhats />
+</a>
+
+<style>
+  .flutuante {
+    --c: 10px;
+    position: fixed;
+    right: 14px;
+    bottom: calc(14px + env(safe-area-inset-bottom));
+    z-index: 40;
+    display: grid;
+    place-items: center;
+    width: 54px;
+    height: 54px;
+    background: var(--aco-alt);
+    color: var(--brasa);
+    border: 0;
+    clip-path: polygon(var(--c) 0, 100% 0, 100% calc(100% - var(--c)), calc(100% - var(--c)) 100%, 0 100%, 0 var(--c));
+    box-shadow: inset 0 0 0 1.5px rgba(255, 94, 26, 0.65);
+    opacity: 0;
+    transform: translate3d(0, 16px, 0);
+    pointer-events: none;
+    transition:
+      opacity 0.3s var(--ease),
+      transform 0.35s var(--ease);
+  }
+  .flutuante :global(svg) {
+    width: 26px;
+    height: 26px;
+  }
+  .flutuante.is-visivel {
+    opacity: 1;
+    transform: none;
+    pointer-events: auto;
+  }
+  @media (min-width: 900px) {
+    .flutuante {
+      display: none;
+    }
+  }
+</style>

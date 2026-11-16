@@ -1,0 +1,188 @@
+---
+// SEÇÃO 06 — INVESTIMENTO. Um card, foco no preço. Extras (logo, alterações) ficam no FAQ e nos Termos.
+import Titulo from "./Titulo.astro";
+import IconeWhats from "./IconeWhats.astro";
+import { wa, MENSAGENS } from "../data/site";
+const inclui = [
+  "Site personalizado para o negócio",
+  "As seções e páginas que o negócio precisa",
+  "Galeria de imagens",
+  "Serviços ou produtos",
+  "Mapa e localização",
+  "Horários",
+  "Botões de WhatsApp",
+  "SEO básico",
+  "Configuração do domínio",
+  "Hospedagem gratuita",
+];
+---
+<section class="secao preco" id="preco" aria-labelledby="preco-titulo" style="--calor:0.66">
+  <div class="container preco__grid">
+    <Titulo id="preco-titulo" texto="Um preço [CLARO]. Sem surpresa." reveal="right" class="preco__titulo" />
+
+    <article class="cartao" data-reveal="scale" aria-labelledby="preco-nome">
+      <header class="cartao__topo">
+        <h3 class="cartao__nome" id="preco-nome">Site profissional</h3>
+        <p class="cartao__valor"><span class="cartao__moeda">R$</span>1.000</p>
+      </header>
+
+      <p class="cartao__rotulo">Inclui</p>
+      <ul class="lista-faisca cartao__lista" role="list">
+        {inclui.map((x) => <li><span class="faisca" aria-hidden="true"></span>{x}</li>)}
+      </ul>
+
+      <dl class="cartao__pagamento">
+        <div><dt>Pix ou boleto</dt><dd>R$ 1.000</dd></div>
+        <div><dt>Cartão</dt><dd>até 12x, com os juros da plataforma de pagamento por conta do cliente</dd></div>
+      </dl>
+
+      <p class="cartao__destaque">Você só paga depois de ver pronto e aprovar.</p>
+
+      <a class="btn btn--brasa cartao__btn" href={wa(MENSAGENS.investimento)} data-wa="investimento" data-cta-principal>
+        <IconeWhats /><span>Quero meu site</span>
+      </a>
+
+      <p class="cartao__nota">
+        O domínio (seunegocio.com.br) é contratado e pago à parte, direto no seu nome. O valor depende da terminação e da empresa de registro.
+      </p>
+    </article>
+  </div>
+</section>
+
+<style>
+  .preco__grid {
+    display: grid;
+    gap: 40px;
+  }
+  .cartao {
+    --c: 26px;
+    position: relative;
+    isolation: isolate;
+    padding: 34px 22px 30px;
+  }
+  /* corpo e borda quente prontos (gradientes), recortados a 45° */
+  .cartao::before,
+  .cartao::after {
+    content: "";
+    position: absolute;
+    clip-path: polygon(var(--c) 0, 100% 0, 100% calc(100% - var(--c)), calc(100% - var(--c)) 100%, 0 100%, 0 var(--c));
+    z-index: -1;
+  }
+  .cartao::before {
+    inset: 0;
+    background: linear-gradient(150deg, #ffb347, var(--brasa) 30%, rgba(255, 94, 26, 0.25) 60%, rgba(255, 94, 26, 0.6));
+  }
+  .cartao::after {
+    inset: 1.5px;
+    background:
+      radial-gradient(ellipse 80% 40% at 100% 0%, rgba(255, 94, 26, 0.16), transparent 70%),
+      linear-gradient(180deg, #19212a, #121820);
+  }
+  .cartao__topo {
+    padding-bottom: 22px;
+    margin-bottom: 22px;
+    border-bottom: 1px solid var(--aco-linha);
+  }
+  .cartao__nome {
+    margin: 0 0 6px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--aco-claro);
+  }
+  .cartao__valor {
+    margin: 0;
+    font-family: var(--f-titulo);
+    font-size: clamp(5rem, 24vw, 8.5rem);
+    line-height: 0.85;
+    color: var(--branco);
+    letter-spacing: 0.01em;
+  }
+  .cartao__moeda {
+    font-size: 0.38em;
+    margin-right: 0.12em;
+    vertical-align: 0.95em;
+    color: var(--aco-claro);
+  }
+  .cartao__rotulo {
+    margin: 0 0 12px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--aco-claro);
+  }
+  .cartao__lista {
+    display: grid;
+    gap: 9px;
+    font-size: 0.98rem;
+    color: #d4dae0;
+  }
+  .cartao__pagamento {
+    display: grid;
+    gap: 12px;
+    margin: 26px 0 0;
+    padding: 18px 0 0;
+    border-top: 1px solid var(--aco-linha);
+  }
+  .cartao__pagamento div {
+    display: grid;
+    gap: 2px;
+  }
+  .cartao__pagamento dt {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--aco-claro);
+  }
+  .cartao__pagamento dd {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--branco);
+  }
+  .cartao__destaque {
+    margin: 26px 0 18px;
+    font-family: var(--f-titulo);
+    font-size: clamp(1.8rem, 7.4vw, 2.3rem);
+    line-height: 1;
+    letter-spacing: 0.01em;
+    text-transform: uppercase;
+    color: var(--brasa);
+  }
+  .cartao__btn {
+    width: 100%;
+  }
+  .cartao__nota {
+    margin: 16px 0 0;
+    font-size: 0.82rem;
+    line-height: 1.5;
+    color: var(--aco-medio);
+    color: #8f9aa6;
+  }
+
+  @media (min-width: 900px) {
+    .preco__grid {
+      grid-template-columns: 0.8fr 1.2fr;
+      align-items: start;
+      gap: 64px;
+    }
+    .preco :global(.preco__titulo) {
+      position: sticky;
+      top: calc(var(--header-h) + 40px);
+    }
+    .cartao {
+      padding: 46px 44px 40px;
+    }
+    .cartao__lista {
+      grid-template-columns: 1fr 1fr;
+      column-gap: 28px;
+    }
+    .cartao__pagamento {
+      grid-template-columns: 1fr 1.6fr;
+      gap: 28px;
+    }
+  }
+</style>

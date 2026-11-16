@@ -1,0 +1,131 @@
+---
+// Celular construído em código: moldura metálica e borda de luz que vai do frio ao quente.
+// Mostra o poster na hora; o vídeo (gravação real) entra por cima quando existir.
+interface Props {
+  poster?: string; // sem poster, a tela mostra o conteúdo do <slot />
+  video?: string | null;
+  alt: string;
+  class?: string;
+  quente?: boolean; // já começa quente (sem esperar entrar na tela)
+  prioridade?: boolean; // poster carregado com prioridade (hero)
+  larguraPoster?: number;
+}
+const { poster, video = null, alt, class: cls = "", quente = false, prioridade = false } = Astro.props;
+---
+<div class:list={["celular", cls, { "is-quente": quente }]} data-celular>
+  <span class="celular__luz celular__luz--fria" aria-hidden="true"></span>
+  <span class="celular__luz celular__luz--quente" aria-hidden="true"></span>
+  <div class="celular__corpo">
+    <div class="celular__tela">
+      {poster ? <img
+        src={poster}
+        alt={alt}
+        width="540"
+        height="1169"
+        loading={prioridade ? "eager" : "lazy"}
+        fetchpriority={prioridade ? "high" : "auto"}
+        decoding="async"
+      /> : <div class="celular__conteudo"><slot /></div>}
+      {video && (
+        <video
+          class="celular__video"
+          data-src={video}
+          muted
+          playsinline
+          loop
+          preload="none"
+          aria-hidden="true"
+          tabindex="-1"
+        ></video>
+      )}
+      <span class="celular__ilha" aria-hidden="true"></span>
+    </div>
+  </div>
+</div>
+
+<style>
+  .celular {
+    --r: 46px;
+    position: relative;
+    width: 100%;
+    max-width: 300px;
+    aspect-ratio: 9 / 19.5;
+    isolation: isolate;
+  }
+  .celular__corpo {
+    position: absolute;
+    inset: 0;
+    border-radius: var(--r);
+    padding: 9px;
+    background:
+      linear-gradient(145deg, #59636f 0%, #262e37 18%, #11161c 50%, #2b333d 82%, #6b7682 100%);
+    box-shadow:
+      inset 0 0 0 1px rgba(255, 255, 255, 0.08),
+      inset 0 0 0 3px #0b0f13,
+      0 30px 60px -20px rgba(0, 0, 0, 0.8);
+    z-index: 1;
+  }
+  .celular__tela {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    border-radius: calc(var(--r) - 9px);
+    overflow: hidden;
+    background: #0b0f13;
+    transform: translateZ(0);
+  }
+  .celular__tela img,
+  .celular__conteudo,
+  .celular__video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+  }
+  .celular__video {
+    opacity: 0;
+    transition: opacity 0.6s ease;
+  }
+  .celular__video.is-pronto {
+    opacity: 1;
+  }
+  .celular__ilha {
+    position: absolute;
+    top: 9px;
+    left: 50%;
+    width: 30%;
+    height: 22px;
+    margin-left: -15%;
+    border-radius: 20px;
+    background: #05070a;
+    z-index: 2;
+  }
+
+  /* bordas de luz: duas camadas prontas, só a opacidade troca */
+  .celular__luz {
+    position: absolute;
+    inset: -2px;
+    border-radius: calc(var(--r) + 2px);
+    z-index: 0;
+    transition: opacity 1.4s var(--ease);
+  }
+  .celular__luz--fria {
+    background: linear-gradient(160deg, rgba(160, 185, 210, 0.55), rgba(70, 90, 110, 0.15) 40%, rgba(160, 185, 210, 0.4));
+    box-shadow: 0 0 40px -6px rgba(120, 150, 180, 0.35);
+  }
+  .celular__luz--quente {
+    background: linear-gradient(160deg, #ffb347, #ff5e1a 35%, rgba(255, 94, 26, 0.35) 65%, #ff5e1a);
+    box-shadow:
+      0 0 26px -2px rgba(255, 94, 26, 0.7),
+      0 0 80px -10px rgba(255, 94, 26, 0.55);
+    opacity: 0;
+  }
+  .celular.is-quente .celular__luz--quente {
+    opacity: 1;
+  }
+  .celular.is-quente .celular__luz--fria {
+    opacity: 0;
+  }
+</style>

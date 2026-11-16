@@ -1,0 +1,161 @@
+---
+// SEÇÃO 07 — LÉO + QUEM FORJA O SEU SITE.
+// Foto oficial do Léo sem alteração, com o selo ATENDENTE COM IA.
+// "Quem forja" funciona só com texto; o espaço da foto vertical futura entra via FOTO_CRIADOR.
+import Titulo from "./Titulo.astro";
+import IconeWhats from "./IconeWhats.astro";
+import { wa, MENSAGENS } from "../data/site";
+const FOTO_CRIADOR: string | null = null; // ex.: "/midia/criador.webp" (vertical 4:5) quando existir
+---
+<section class="secao secao--alt leo" aria-labelledby="leo-titulo" style="--calor:0.48">
+  <div class="container">
+    <Titulo id="leo-titulo" texto="Atendimento na hora. Site feito à [MÃO]." reveal="left" class="leo__titulo" />
+
+    <div class="leo__grid">
+      <article class="bloco-leo" data-reveal="up" aria-labelledby="leo-nome">
+        <figure class="bloco-leo__foto">
+          <picture>
+            <source type="image/avif" srcset="/midia/leo/leo-400.avif 400w, /midia/leo/leo-640.avif 640w" sizes="(min-width: 900px) 220px, 42vw" />
+            <img
+              src="/midia/leo/leo-400.webp"
+              srcset="/midia/leo/leo-400.webp 400w, /midia/leo/leo-640.webp 640w"
+              sizes="(min-width: 900px) 220px, 42vw"
+              alt="Foto do Léo, o atendente com inteligência artificial do Estúdio Forja"
+              width="640"
+              height="640"
+              loading="lazy"
+              decoding="async"
+            />
+          </picture>
+          <figcaption class="selo-ia">Atendente com IA</figcaption>
+        </figure>
+        <div>
+          <h3 class="bloco__nome" id="leo-nome">Léo</h3>
+          <p class="bloco__texto">
+            O Léo responde 24 horas, tira suas dúvidas e cuida do primeiro contato. Ele é uma inteligência artificial
+            e não esconde isso: se você perguntar, ele explica com transparência.
+          </p>
+        </div>
+      </article>
+
+      <article class:list={["bloco-forja", { "tem-foto": FOTO_CRIADOR }]} data-reveal="up" style="--i:1" aria-labelledby="forja-nome">
+        {FOTO_CRIADOR && (
+          <img class="bloco-forja__foto" src={FOTO_CRIADOR} alt="Quem forja o seu site" width="480" height="600" loading="lazy" decoding="async" />
+        )}
+        <div>
+          <h3 class="bloco__nome" id="forja-nome">Quem forja o seu site</h3>
+          <p class="bloco__texto">
+            O atendimento começa com o Léo, mas cada site é desenvolvido individualmente por uma pessoa de verdade, com
+            atenção aos detalhes, em Foz do Iguaçu (PR). Atendimento 100% online.
+          </p>
+        </div>
+      </article>
+    </div>
+
+    <div class="leo__cta" data-reveal="up">
+      <a class="btn btn--brasa" href={wa(MENSAGENS.geral)} data-wa="leo" data-cta-principal>
+        <IconeWhats /><span>Quero meu site</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .leo :global(.leo__titulo) {
+    margin-bottom: 44px;
+    max-width: 14ch;
+  }
+  .leo__grid {
+    display: grid;
+    gap: 40px;
+  }
+  .bloco-leo {
+    display: grid;
+    gap: 22px;
+  }
+  .bloco-leo__foto {
+    --c: 18px;
+    position: relative;
+    margin: 0;
+    width: min(58%, 260px);
+  }
+  .bloco-leo__foto img {
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+    clip-path: polygon(var(--c) 0, 100% 0, 100% calc(100% - var(--c)), calc(100% - var(--c)) 100%, 0 100%, 0 var(--c));
+  }
+  .selo-ia {
+    position: absolute;
+    left: 10px;
+    bottom: 10px;
+    padding: 6px 10px 5px;
+    font-size: 0.62rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--aco-escuro);
+    background: var(--aco-claro);
+  }
+  .bloco__nome {
+    margin: 0 0 10px;
+    font-family: var(--f-titulo);
+    font-weight: 400;
+    font-size: 2.3rem;
+    line-height: 1;
+    letter-spacing: 0.01em;
+    text-transform: uppercase;
+    color: var(--branco);
+  }
+  .bloco__texto {
+    margin: 0;
+    max-width: 46ch;
+    color: #c6ced6;
+  }
+  .bloco-forja {
+    position: relative;
+    padding-left: 22px;
+    border-left: 2px solid var(--brasa);
+  }
+  .bloco-forja__foto {
+    width: min(60%, 240px);
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    margin-bottom: 20px;
+  }
+  .leo__cta {
+    margin-top: 48px;
+  }
+  .leo__cta .btn {
+    width: 100%;
+  }
+
+  @media (min-width: 900px) {
+    .leo__grid {
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 64px;
+      align-items: center;
+    }
+    .bloco-leo {
+      grid-template-columns: 220px 1fr;
+      align-items: center;
+      gap: 32px;
+    }
+    .bloco-leo__foto {
+      width: 100%;
+    }
+    .bloco-forja {
+      padding-left: 32px;
+    }
+    .bloco-forja.tem-foto {
+      display: grid;
+      grid-template-columns: 200px 1fr;
+      gap: 28px;
+      align-items: center;
+    }
+    .leo__cta .btn {
+      width: auto;
+      min-width: 280px;
+    }
+  }
+</style>

@@ -1,0 +1,210 @@
+---
+// SEÇÃO 02 — PORTFÓLIO. Computador: 4 celulares lado a lado. Celular: carrossel com o próximo "espiando".
+import Titulo from "./Titulo.astro";
+import Celular from "./Celular.astro";
+import { PROJETOS, comRef, wa, MENSAGENS } from "../data/site";
+---
+<section class="secao portfolio" id="portfolio" aria-labelledby="portfolio-titulo" style="--calor:0.18">
+  <div class="container">
+    <header class="portfolio__topo">
+      <Titulo id="portfolio-titulo" texto="Não precisa imaginar. [VEJA]." reveal="left" />
+      <p class="texto-grande" data-reveal="left" style="--i:1">
+        Projetos criados pela Forja para mostrar como cada negócio pode se apresentar. Toque e navegue de verdade.
+      </p>
+    </header>
+  </div>
+
+  <div class="portfolio__trilho" data-carrossel tabindex="-1">
+    <ul class="portfolio__lista" role="list">
+      {PROJETOS.map((p, i) => (
+        <li class="projeto" data-reveal="rise" style={`--i:${i}`} data-slide>
+          <div class="projeto__selos">
+            <span class="selo">Projeto demonstrativo</span>
+            {p.selo && <span class="selo selo--quente">{p.selo}</span>}
+          </div>
+          <Celular
+            class="projeto__celular"
+            poster={p.poster}
+            video={p.video}
+            alt={`Site ${p.nome}, criado pela Forja, aberto no celular`}
+          />
+          <p class="projeto__categoria">{p.categoria}</p>
+          <h3 class="projeto__nome">{p.nome}</h3>
+          <a class="projeto__link" href={comRef(p.url)} data-ao-vivo={p.id}>
+            Ver site ao vivo <span aria-hidden="true">→</span>
+            <span class="sr-only">: {p.nome}</span>
+          </a>
+          <a class="projeto__whats" href={wa(MENSAGENS.portfolio(p.nomeMensagem))} data-wa={`portfolio-${p.id}`}>
+            Quero um assim
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+
+  <div class="portfolio__pontos" aria-hidden="true" data-pontos>
+    {PROJETOS.map((_, i) => <button type="button" tabindex="-1" data-ponto={i} class:list={[{ "is-ativo": i === 0 }]}></button>)}
+  </div>
+</section>
+
+<style>
+  .portfolio__topo {
+    display: grid;
+    gap: 20px;
+    margin-bottom: 44px;
+  }
+
+  /* ---------- celular: carrossel ---------- */
+  .portfolio__trilho {
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--gutter);
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    outline: none;
+  }
+  .portfolio__trilho::-webkit-scrollbar {
+    display: none;
+  }
+  .portfolio__lista {
+    display: flex;
+    gap: 18px;
+    list-style: none;
+    margin: 0;
+    padding: 18px var(--gutter) 8px;
+    width: max-content;
+  }
+  .projeto {
+    /* largura que deixa o próximo card "espiando" na borda */
+    width: min(72vw, 290px);
+    scroll-snap-align: start;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .projeto :global(.projeto__celular) {
+    max-width: none;
+    margin-bottom: 22px;
+  }
+  .projeto__selos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    min-height: 26px;
+    margin-bottom: 14px;
+  }
+  .selo {
+    display: inline-block;
+    padding: 5px 9px 4px;
+    font-size: 0.6rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--aco-claro);
+    border: 1px solid var(--aco-linha);
+    background: rgba(15, 20, 26, 0.6);
+  }
+  .selo--quente {
+    color: var(--brasa);
+    border-color: rgba(255, 94, 26, 0.45);
+  }
+  .projeto__categoria {
+    margin: 0 0 4px;
+    font-size: 0.74rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--aco-claro);
+  }
+  .projeto__nome {
+    margin: 0 0 14px;
+    font-family: var(--f-titulo);
+    font-weight: 400;
+    font-size: 2.2rem;
+    line-height: 1;
+    letter-spacing: 0.01em;
+    text-transform: uppercase;
+    color: var(--branco);
+  }
+  .projeto__link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--branco);
+    text-decoration: none;
+    border-bottom: 1px solid var(--brasa);
+  }
+  .projeto__link span[aria-hidden] {
+    color: var(--brasa);
+    transition: transform 0.25s var(--ease);
+  }
+  .projeto__link:hover span[aria-hidden] {
+    transform: translateX(4px);
+  }
+  .projeto__whats {
+    margin-top: 8px;
+    min-height: 40px;
+    display: inline-flex;
+    align-items: center;
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: var(--aco-claro);
+    text-underline-offset: 4px;
+  }
+
+  .portfolio__pontos {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 22px;
+  }
+  .portfolio__pontos button {
+    width: 26px;
+    height: 4px;
+    padding: 0;
+    border: 0;
+    background: var(--aco-linha);
+    transform: skewX(-45deg);
+    transition: background 0.3s;
+  }
+  .portfolio__pontos button.is-ativo {
+    background: var(--brasa);
+  }
+
+  /* ---------- computador: 4 lado a lado ---------- */
+  @media (min-width: 900px) {
+    .portfolio__topo {
+      grid-template-columns: 1.1fr 0.9fr;
+      align-items: end;
+      gap: 48px;
+      margin-bottom: 64px;
+    }
+    .portfolio__trilho {
+      overflow: visible;
+    }
+    .portfolio__lista {
+      width: 100%;
+      max-width: calc(var(--max) + var(--gutter) * 2);
+      margin-inline: auto;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: clamp(20px, 2.6vw, 40px);
+    }
+    .projeto {
+      width: auto;
+    }
+    /* reserva duas linhas de selos: os celulares ficam alinhados mesmo com o selo extra */
+    .projeto__selos {
+      min-height: 56px;
+      align-content: flex-end;
+    }
+    .portfolio__pontos {
+      display: none;
+    }
+  }
+</style>

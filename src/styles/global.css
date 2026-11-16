@@ -1,0 +1,440 @@
+/* =========================================================
+   ESTÚDIO FORJA · base
+   Pensado primeiro para o celular (navegador interno do WhatsApp).
+   Movimento: só transform e opacity.
+   ========================================================= */
+
+@font-face {
+  font-family: "Bebas Neue";
+  src: url("/fonts/bebas-neue-latin.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Montserrat";
+  src: url("/fonts/montserrat-latin-var.woff2") format("woff2");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* fallback com métricas próximas, para a troca de fonte não empurrar o layout */
+@font-face {
+  font-family: "Bebas Fallback";
+  src: local("Arial Narrow"), local("Roboto Condensed"), local("Arial");
+  size-adjust: 82%;
+  ascent-override: 110%;
+}
+@font-face {
+  font-family: "Montserrat Fallback";
+  src: local("Arial"), local("Roboto");
+  size-adjust: 112%;
+  ascent-override: 86%;
+  descent-override: 22%;
+}
+
+:root {
+  /* identidade (não alterar) */
+  --aco-escuro: #0f141a;
+  --aco-alt: #151c24;
+  --aco-claro: #a7b1bc;
+  --brasa: #ff5e1a;
+  --branco: #ffffff;
+
+  /* apoio */
+  --aco-linha: #26303b;
+  --aco-medio: #6f7b88;
+  --brasa-quente: #ffb347;
+  --brasa-branca: #fff1d6;
+  --frio: #8fa3b8;
+
+  --f-titulo: "Bebas Neue", "Bebas Fallback", Impact, sans-serif;
+  --f-texto: "Montserrat", "Montserrat Fallback", Arial, sans-serif;
+
+  --gutter: 20px;
+  --max: 1200px;
+  --header-h: 60px;
+  --corte: 12px; /* corte de 45° dos botões */
+  --diag: clamp(28px, 6vw, 72px); /* altura das divisões diagonais */
+
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --ease-forte: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (min-width: 768px) {
+  :root {
+    --gutter: 40px;
+    --header-h: 72px;
+    --corte: 14px;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--header-h);
+  background: var(--aco-escuro);
+}
+
+body {
+  margin: 0;
+  background: var(--aco-escuro);
+  color: var(--aco-claro);
+  font-family: var(--f-texto);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
+}
+@media (min-width: 1024px) {
+  body {
+    font-size: 1.125rem;
+  }
+}
+
+img,
+video,
+svg,
+canvas {
+  display: block;
+  max-width: 100%;
+}
+img,
+video {
+  height: auto;
+}
+
+a {
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--brasa);
+  outline-offset: 3px;
+}
+
+::selection {
+  background: var(--brasa);
+  color: var(--aco-escuro);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.pular {
+  position: absolute;
+  left: var(--gutter);
+  top: -100px;
+  z-index: 100;
+  background: var(--brasa);
+  color: var(--aco-escuro);
+  padding: 10px 16px;
+  font-weight: 700;
+  text-decoration: none;
+}
+.pular:focus {
+  top: 10px;
+}
+
+.container {
+  width: 100%;
+  max-width: calc(var(--max) + var(--gutter) * 2);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+/* ---------- tipografia ---------- */
+
+.titulo {
+  font-family: var(--f-titulo);
+  font-weight: 400;
+  text-transform: uppercase;
+  color: var(--branco);
+  line-height: 0.92;
+  letter-spacing: 0.005em;
+  margin: 0;
+  text-wrap: balance;
+}
+.titulo--hero {
+  font-size: clamp(3.35rem, 15.5vw, 9.6rem);
+}
+.titulo--secao {
+  font-size: clamp(2.9rem, 12.5vw, 6.4rem);
+}
+.titulo--medio {
+  font-size: clamp(2.2rem, 8.5vw, 4rem);
+}
+
+.pre-titulo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 18px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--aco-claro);
+}
+
+.texto-grande {
+  font-size: clamp(1.0625rem, 4.2vw, 1.3rem);
+  line-height: 1.55;
+  color: #c6ced6;
+  margin: 0;
+  max-width: 34ch;
+}
+
+/* ---------- a palavra "em brasa" ----------
+   Camada base: laranja estável com brilho residual (estático).
+   Camada ::after: laranja incandescente, que some (opacity) na 1ª entrada. */
+.brasa {
+  position: relative;
+  display: inline-block;
+  white-space: nowrap;
+  color: var(--brasa);
+  text-shadow: 0 0 22px rgba(255, 94, 26, 0.28);
+}
+.brasa::after {
+  content: attr(data-texto);
+  position: absolute;
+  inset: 0;
+  color: var(--brasa-branca);
+  text-shadow:
+    0 0 6px rgba(255, 210, 140, 0.95),
+    0 0 18px rgba(255, 140, 50, 0.9),
+    0 0 42px rgba(255, 94, 26, 0.75);
+  opacity: 0;
+  pointer-events: none;
+}
+.js .brasa.is-in::after {
+  animation: esfriar 2.2s var(--ease) 0.25s both;
+}
+@keyframes esfriar {
+  0% {
+    opacity: 0;
+  }
+  14% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+.junto {
+  white-space: nowrap;
+}
+
+/* ---------- faísca (marcador) ---------- */
+.faisca {
+  display: inline-block;
+  width: 0.7em;
+  height: 0.7em;
+  flex: none;
+  background: var(--brasa);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 116 130'%3E%3Cpath d='M116 0L0 88l41 2-3 40z'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 116 130'%3E%3Cpath d='M116 0L0 88l41 2-3 40z'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+.faisca--fria {
+  background: var(--frio);
+}
+
+.lista-faisca {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.lista-faisca li {
+  display: flex;
+  gap: 12px;
+  align-items: baseline;
+}
+.lista-faisca li .faisca {
+  transform: translateY(0.05em);
+}
+
+/* ---------- botões (corte de 45° como o do F) ---------- */
+.btn {
+  --c: var(--corte);
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 54px;
+  padding: 14px 26px;
+  font-family: var(--f-texto);
+  font-size: 0.86rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-decoration: none;
+  line-height: 1.1;
+  border: 0;
+  cursor: pointer;
+  clip-path: polygon(var(--c) 0, 100% 0, 100% calc(100% - var(--c)), calc(100% - var(--c)) 100%, 0 100%, 0 var(--c));
+  transition: transform 0.25s var(--ease);
+  -webkit-tap-highlight-color: transparent;
+}
+.btn:active {
+  transform: scale(0.97);
+}
+.btn svg {
+  width: 18px;
+  height: 18px;
+  flex: none;
+}
+
+.btn--brasa {
+  background: var(--brasa);
+  color: var(--aco-escuro);
+}
+/* brilho de calor por cima (gradiente pronto, só opacity anima) */
+.btn--brasa::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 30%, rgba(255, 228, 180, 0.55) 50%, transparent 70%);
+  transform: translateX(-120%);
+  pointer-events: none;
+}
+@media (hover: hover) {
+  .btn--brasa:hover::after {
+    transform: translateX(120%);
+    transition: transform 0.7s var(--ease);
+  }
+}
+
+.btn--contorno {
+  background: var(--aco-claro);
+  color: var(--branco);
+}
+.btn--contorno::before {
+  content: "";
+  position: absolute;
+  inset: 1.5px;
+  background: var(--aco-escuro);
+  clip-path: polygon(calc(var(--c) - 0.6px) 0, 100% 0, 100% calc(100% - var(--c) + 0.6px), calc(100% - var(--c) + 0.6px) 100%, 0 100%, 0 calc(var(--c) - 0.6px));
+  z-index: 0;
+  transition: opacity 0.25s var(--ease);
+}
+.btn--contorno span,
+.btn--contorno svg {
+  position: relative;
+  z-index: 1;
+}
+@media (hover: hover) {
+  .btn--contorno:hover::before {
+    opacity: 0.82;
+  }
+}
+
+.btn--pequeno {
+  min-height: 42px;
+  padding: 10px 18px;
+  font-size: 0.74rem;
+  --c: 9px;
+}
+
+.btn--brasa-contorno {
+  background: var(--brasa);
+  color: var(--brasa);
+}
+.btn--brasa-contorno::before {
+  content: "";
+  position: absolute;
+  inset: 1.5px;
+  background: var(--aco-escuro);
+  clip-path: polygon(calc(var(--c) - 0.6px) 0, 100% 0, 100% calc(100% - var(--c) + 0.6px), calc(100% - var(--c) + 0.6px) 100%, 0 100%, 0 calc(var(--c) - 0.6px));
+}
+.btn--brasa-contorno span {
+  position: relative;
+}
+
+/* ---------- seções e calor progressivo ---------- */
+.secao {
+  --calor: 0;
+  position: relative;
+  /* as entradas laterais (translateX) não podem alargar a página no celular */
+  overflow-x: clip;
+  padding-block: clamp(80px, 16vw, 150px);
+  background-color: var(--aco-escuro);
+  /* o "calor" de cada seção: um brilho de brasa vindo de baixo */
+  background-image: radial-gradient(ellipse 90% 55% at 50% 110%, rgba(255, 94, 26, calc(0.16 * var(--calor))), transparent 70%);
+}
+.secao--alt {
+  background-color: var(--aco-alt);
+  clip-path: polygon(0 var(--diag), 100% 0, 100% calc(100% - var(--diag)), 0 100%);
+  margin-block: calc(var(--diag) * -1);
+  padding-block: calc(clamp(80px, 16vw, 150px) + var(--diag));
+  z-index: 1;
+}
+
+/* ---------- entradas ao rolar (variedade de direção, escalonadas) ---------- */
+.js [data-reveal] {
+  opacity: 0;
+  transition:
+    opacity 0.8s var(--ease),
+    transform 0.9s var(--ease-forte);
+  transition-delay: calc(var(--i, 0) * 90ms);
+  will-change: opacity, transform;
+}
+.js [data-reveal="up"] {
+  transform: translate3d(0, 38px, 0);
+}
+.js [data-reveal="left"] {
+  transform: translate3d(-48px, 0, 0);
+}
+.js [data-reveal="right"] {
+  transform: translate3d(48px, 0, 0);
+}
+.js [data-reveal="scale"] {
+  transform: scale(0.92);
+}
+.js [data-reveal="rise"] {
+  transform: translate3d(0, 70px, 0) rotate(-1.5deg);
+}
+.js [data-reveal].is-in {
+  opacity: 1;
+  transform: none;
+}
+
+/* ---------- movimento reduzido ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    transition-delay: 0s !important;
+  }
+  .js [data-reveal] {
+    opacity: 1;
+    transform: none;
+  }
+}

@@ -1,0 +1,25 @@
+---
+// Logo horizontal oficial (contornos gerados por tools/gerar-marca.py).
+import logo from "../assets/marca/logo-horizontal.svg?raw";
+import simbolo from "../assets/marca/simbolo-f.svg?raw";
+interface Props {
+  variante?: "horizontal" | "simbolo";
+  class?: string;
+  titulo?: string;
+}
+const { variante = "horizontal", class: cls = "", titulo = "Estúdio Forja" } = Astro.props;
+const svg = (variante === "simbolo" ? simbolo : logo)
+  .replace('role="img" aria-label="Estúdio Forja"', `role="img" aria-label="${titulo}" focusable="false"`);
+---
+<span class:list={["logo", `logo--${variante}`, cls]} set:html={svg} />
+
+<style>
+  .logo {
+    display: inline-block;
+    line-height: 0;
+  }
+  .logo :global(svg) {
+    width: 100%;
+    height: auto;
+  }
+</style>

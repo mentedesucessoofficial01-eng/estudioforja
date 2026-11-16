@@ -1,0 +1,163 @@
+---
+// SEÇÃO 08 — FAQ. Acordeão nativo (<details name>): uma pergunta aberta por vez, área de toque grande.
+// O JavaScript só garante "uma por vez" em navegadores antigos que ignoram o atributo name.
+import Titulo from "./Titulo.astro";
+import IconeWhats from "./IconeWhats.astro";
+import { wa, MENSAGENS } from "../data/site";
+const perguntas: [string, string][] = [
+  ["Preciso pagar antes de começar?", "Não. Primeiro desenvolvemos seu site e entregamos uma prévia para você navegar e avaliar. O pagamento acontece só depois da sua aprovação."],
+  ["E se eu não gostar da prévia?", "Você não é obrigado a aprovar. Se decidir não seguir, não paga nada."],
+  ["Já tenho Instagram. Preciso de um site?", "O Instagram é ótimo para quem já te acompanha. O site complementa: organiza suas informações, serviços, localização e contatos num endereço próprio, para quem te procura no Google."],
+  ["O valor de R$ 1.000 inclui todas as páginas?", "Inclui as seções e páginas que o seu negócio precisa, combinadas no início. Funcionalidades especiais (loja virtual, agendamento, área de cliente) recebem orçamento próprio."],
+  ["O que preciso enviar para começar?", "Logo (se tiver), fotos do negócio, serviços ou produtos, horários, endereço e contatos. A Forja orienta você."],
+  ["E se eu não tiver logo ou fotos profissionais?", "Trabalhamos com o que você tiver e orientamos. Sem logo, usamos o nome do seu negócio com uma tipografia bonita, sem custo."],
+  ["Vocês também fazem logo?", "Sim, à parte: melhorar ou redesenhar a sua logo atual, R$ 150; criar uma logo nova e simples (2 opções + 1 rodada de ajustes), R$ 300. Não é um projeto completo de marca."],
+  ["Quanto custa o domínio?", "Depende da terminação e da empresa de registro. Normalmente é pago uma vez por ano, direto por você, no seu nome. A Forja configura sem cobrar a mais."],
+  ["Como funciona a hospedagem gratuita?", "Usamos plataformas que permitem hospedar sites gratuitamente: o GitHub guarda o projeto e as versões, e a Cloudflare publica o site com segurança e velocidade. As contas ficam no seu e-mail. A Forja acompanha a configuração e nunca pede a sua senha."],
+  ["O site fica no meu nome?", "Sim. Depois da aprovação e do pagamento, o projeto vai para as suas contas e é publicado no seu domínio. Você mantém o controle."],
+  ["Posso alterar o site depois de publicado?", "Sim. Cada pedido de alteração custa R$ 200: você junta tudo o que quer mudar (textos, fotos, preços, horários, contatos, links, itens do cardápio ou serviços) e manda de uma vez. Erros causados pela Forja são corrigidos sem custo. Seções ou páginas novas e mudanças de visual recebem orçamento próprio."],
+  ["Meu site vai aparecer em primeiro no Google?", "Ninguém pode garantir posição no Google. O site sai com a estrutura básica de SEO para os buscadores entenderem o conteúdo, mas o resultado depende de vários fatores externos."],
+  ["Quanto tempo demora?", "A prévia fica pronta em até 7 dias úteis depois que a Forja recebe todo o material. Os projetos seguem a ordem de chegada."],
+  ["Vocês fazem loja virtual ou agendamento?", "O serviço padrão é o site de apresentação do negócio. Loja virtual, agendamento e outras funcionalidades especiais são avaliados e orçados à parte."],
+];
+const dadosFaq = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: perguntas.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })),
+};
+---
+<section class="secao faq" id="duvidas" aria-labelledby="faq-titulo" style="--calor:0.3">
+  <div class="container faq__grid">
+    <div class="faq__lado">
+      <Titulo id="faq-titulo" texto="Ainda tem alguma [DÚVIDA]?" reveal="left" />
+      <a class="btn btn--contorno faq__btn faq__btn--lado" href={wa(MENSAGENS.duvida)} data-wa="faq">
+        <IconeWhats /><span>Chamar no WhatsApp</span>
+      </a>
+    </div>
+
+    <div class="faq__lista" data-faq>
+      {perguntas.map(([q, a], i) => (
+        <details class="item" name="faq" data-reveal="up" style={`--i:${Math.min(i, 4)}`}>
+          <summary class="item__pergunta">
+            <span>{q}</span>
+            <span class="item__sinal" aria-hidden="true"></span>
+          </summary>
+          <div class="item__resposta"><p>{a}</p></div>
+        </details>
+      ))}
+      <a class="btn btn--contorno faq__btn faq__btn--fim" href={wa(MENSAGENS.duvida)} data-wa="faq">
+        <IconeWhats /><span>Chamar no WhatsApp</span>
+      </a>
+    </div>
+  </div>
+  <script type="application/ld+json" set:html={JSON.stringify(dadosFaq)} />
+</section>
+
+<style>
+  .faq__grid {
+    display: grid;
+    gap: 36px;
+  }
+  .faq__btn--lado {
+    display: none;
+  }
+  .faq__lista {
+    border-top: 1px solid var(--aco-linha);
+  }
+  .item {
+    border-bottom: 1px solid var(--aco-linha);
+  }
+  .item__pergunta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    min-height: 64px;
+    padding: 16px 0;
+    font-size: 1.02rem;
+    font-weight: 600;
+    line-height: 1.35;
+    color: var(--branco);
+    cursor: pointer;
+    list-style: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .item__pergunta::-webkit-details-marker {
+    display: none;
+  }
+  .item__sinal {
+    position: relative;
+    flex: none;
+    width: 18px;
+    height: 18px;
+  }
+  .item__sinal::before,
+  .item__sinal::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 50%;
+    height: 2px;
+    margin-top: -1px;
+    background: var(--brasa);
+    transition: transform 0.3s var(--ease);
+  }
+  .item__sinal::after {
+    transform: rotate(90deg);
+  }
+  .item[open] .item__sinal::after {
+    transform: rotate(0deg);
+  }
+  .item[open] .item__pergunta {
+    color: var(--brasa);
+  }
+  .item__resposta p {
+    margin: 0;
+    padding: 0 34px 22px 0;
+    color: #c6ced6;
+    font-size: 0.98rem;
+    line-height: 1.6;
+  }
+  .item[open] .item__resposta {
+    animation: abrir 0.35s var(--ease);
+  }
+  @keyframes abrir {
+    from {
+      opacity: 0;
+      transform: translateY(-6px);
+    }
+  }
+  .faq__btn--fim {
+    margin-top: 32px;
+    width: 100%;
+  }
+
+  @media (hover: hover) {
+    .item__pergunta:hover {
+      color: var(--brasa);
+    }
+  }
+
+  @media (min-width: 900px) {
+    .faq__grid {
+      grid-template-columns: 0.75fr 1.25fr;
+      gap: 72px;
+      align-items: start;
+    }
+    .faq__lado {
+      position: sticky;
+      top: calc(var(--header-h) + 40px);
+    }
+    .faq__btn--lado {
+      display: inline-flex;
+      margin-top: 32px;
+    }
+    .faq__btn--fim {
+      display: none;
+    }
+    .item__pergunta {
+      font-size: 1.08rem;
+    }
+  }
+</style>

@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.astro/
+.DS_Store
+
+# trabalho local (brutos e mestres de vídeo, prints de revisão): pesados, ficam fora do repositório
+midia-bruta/
+revisao/
+__pycache__/

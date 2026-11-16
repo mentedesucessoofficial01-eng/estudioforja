@@ -1,0 +1,210 @@
+---
+// SEÇÃO 04 — COMO FUNCIONA + GARANTIA. Linha do tempo: vertical no celular, horizontal no computador.
+// Cada etapa "acende" ao entrar na tela; a 05 (VOCÊ APROVA) fica acesa em laranja.
+import Titulo from "./Titulo.astro";
+import IconeWhats from "./IconeWhats.astro";
+import { wa, MENSAGENS } from "../data/site";
+const etapas = [
+  { n: "01", t: "Conversa", d: "Você conta sobre o seu negócio para o Léo." },
+  { n: "02", t: "Material", d: "Você envia fotos, logo e informações necessárias. O restante fica com a Forja." },
+  { n: "03", t: "Criação", d: "Seu site é desenvolvido individualmente, de acordo com o seu negócio." },
+  { n: "04", t: "Prévia", d: "Em até 7 dias úteis após receber todos os materiais necessários, você recebe o link e navega pelo site no seu próprio celular." },
+  { n: "05", t: "Você aprova", d: "Você avalia a prévia e pede os ajustes até ficar do seu jeito. Se não gostar e decidir não aprovar, não paga nada.", destaque: true },
+  { n: "06", t: "No ar", d: "Depois da aprovação e do pagamento, o projeto é transferido para o seu nome e publicado no seu domínio." },
+];
+---
+<section class="secao como" id="como-funciona" aria-labelledby="como-titulo" style="--calor:0.36">
+  <div class="container">
+    <Titulo id="como-titulo" texto="Você vê pronto. [DEPOIS] paga." reveal="scale" class="como__titulo" />
+
+    <ol class="linha" role="list">
+      {etapas.map((e, i) => (
+        <li class:list={["etapa", { "etapa--destaque": e.destaque }]} data-reveal="up" style={`--i:${i % 3}`}>
+          <span class="etapa__marca" aria-hidden="true"><span class="etapa__brilho"></span></span>
+          <p class="etapa__num" aria-hidden="true">{e.n}</p>
+          <h3 class="etapa__titulo"><span class="sr-only">{e.n} — </span>{e.t}</h3>
+          <p class="etapa__texto">{e.d}</p>
+        </li>
+      ))}
+    </ol>
+
+    <div class="como__cta" data-reveal="up">
+      <a class="btn btn--brasa" href={wa(MENSAGENS.geral)} data-wa="como-funciona" data-cta-principal>
+        <IconeWhats /><span>Quero meu site</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .como :global(.como__titulo) {
+    margin-bottom: 48px;
+  }
+
+  /* ---------- vertical (celular) ---------- */
+  .linha {
+    --x: 15px; /* eixo da linha */
+    position: relative;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 34px;
+  }
+  .linha::before {
+    content: "";
+    position: absolute;
+    left: var(--x);
+    top: 10px;
+    bottom: 10px;
+    width: 2px;
+    margin-left: -1px;
+    background: linear-gradient(180deg, var(--aco-linha), #3a4552 60%, rgba(255, 94, 26, 0.5) 80%, var(--aco-linha));
+  }
+  .etapa {
+    position: relative;
+    padding-left: 52px;
+  }
+  .etapa__marca {
+    position: absolute;
+    left: calc(var(--x) - 9px);
+    top: 6px;
+    width: 18px;
+    height: 18px;
+    background: var(--aco-escuro);
+    border: 2px solid #4a5663;
+    transform: rotate(45deg);
+  }
+  /* o "acender": brilho pronto por cima, só a opacidade muda */
+  .etapa__brilho {
+    position: absolute;
+    inset: 2px;
+    background: var(--aco-claro);
+    opacity: 0;
+    transition: opacity 0.8s var(--ease) 0.25s;
+  }
+  .etapa.is-in .etapa__brilho {
+    opacity: 1;
+  }
+  .etapa__num {
+    margin: 0 0 2px;
+    font-family: var(--f-titulo);
+    font-size: 1.1rem;
+    letter-spacing: 0.08em;
+    color: var(--aco-medio);
+  }
+  .etapa__titulo {
+    margin: 0 0 8px;
+    font-family: var(--f-titulo);
+    font-weight: 400;
+    font-size: 2rem;
+    line-height: 1;
+    letter-spacing: 0.01em;
+    text-transform: uppercase;
+    color: var(--branco);
+  }
+  .etapa__texto {
+    margin: 0;
+    font-size: 0.98rem;
+    line-height: 1.55;
+    color: #c0c8d0;
+  }
+
+  /* 05 — VOCÊ APROVA: maior destaque, aceso em laranja */
+  .etapa--destaque {
+    --c: 14px;
+    isolation: isolate;
+    padding: 22px 20px 24px 64px;
+    margin-left: -12px;
+  }
+  /* fundo aceso com o corte de 45° (num pseudo-elemento, para não cortar o marcador) */
+  .etapa--destaque::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(135deg, rgba(255, 94, 26, 0.16), rgba(255, 94, 26, 0.04) 70%);
+    clip-path: polygon(var(--c) 0, 100% 0, 100% calc(100% - var(--c)), calc(100% - var(--c)) 100%, 0 100%, 0 var(--c));
+    box-shadow: inset 2px 0 0 var(--brasa);
+  }
+  .etapa--destaque .etapa__marca {
+    left: calc(var(--x) + 12px - 11px);
+    top: 28px;
+    width: 22px;
+    height: 22px;
+    border-color: var(--brasa);
+  }
+  .etapa--destaque .etapa__brilho {
+    background: var(--brasa);
+    box-shadow: 0 0 18px rgba(255, 94, 26, 0.8);
+  }
+  .etapa--destaque .etapa__num {
+    color: var(--brasa);
+  }
+  .etapa--destaque .etapa__titulo {
+    font-size: 2.6rem;
+    color: var(--brasa);
+    text-shadow: 0 0 24px rgba(255, 94, 26, 0.3);
+  }
+  .etapa--destaque .etapa__texto {
+    color: var(--branco);
+    font-weight: 500;
+  }
+
+  .como__cta {
+    margin-top: 48px;
+  }
+  .como__cta .btn {
+    width: 100%;
+  }
+
+  /* ---------- horizontal (computador) ---------- */
+  @media (min-width: 1100px) {
+    .linha {
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 22px;
+      padding-top: 40px;
+    }
+    .linha::before {
+      left: 0;
+      right: 0;
+      top: 9px;
+      bottom: auto;
+      width: auto;
+      height: 2px;
+      margin: 0;
+      background: linear-gradient(90deg, var(--aco-linha), #3a4552 55%, rgba(255, 94, 26, 0.6) 72%, var(--aco-linha));
+    }
+    .etapa {
+      padding-left: 0;
+    }
+    .etapa__marca {
+      left: 0;
+      top: -40px;
+    }
+    .etapa--destaque {
+      margin: -22px -12px 0;
+      padding: 22px 16px 26px;
+    }
+    .etapa--destaque::before {
+      box-shadow: inset 0 2px 0 var(--brasa);
+    }
+    .etapa--destaque .etapa__marca {
+      left: 16px;
+      top: -42px;
+    }
+    .etapa--destaque .etapa__titulo {
+      font-size: 2.4rem;
+    }
+    .etapa__texto {
+      font-size: 0.92rem;
+    }
+    .como__cta {
+      margin-top: 56px;
+    }
+    .como__cta .btn {
+      width: auto;
+      min-width: 280px;
+    }
+  }
+</style>

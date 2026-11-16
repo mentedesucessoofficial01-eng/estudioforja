@@ -1,0 +1,68 @@
+---
+import Logo from "./Logo.astro";
+import { wa, MENSAGENS, SITE } from "../data/site";
+const ano = new Date().getFullYear();
+---
+<footer class="rodape">
+  <div class="container rodape__grid">
+    <a class="rodape__logo" href="/" aria-label="Estúdio Forja, início"><Logo titulo="Estúdio Forja" /></a>
+    <div class="rodape__info">
+      <p>{SITE.cidade} ({SITE.uf})</p>
+      <p>Atendimento 100% online via <a href={wa(MENSAGENS.geral)} data-wa="rodape">WhatsApp</a></p>
+    </div>
+    <nav class="rodape__links" aria-label="Documentos">
+      <a href="/privacidade">Política de Privacidade</a>
+      <a href="/termos">Termos de Serviço</a>
+    </nav>
+    <p class="rodape__copy">© {ano} Estúdio Forja</p>
+  </div>
+</footer>
+
+<style>
+  .rodape {
+    padding: 48px 0 calc(40px + env(safe-area-inset-bottom));
+    background: #070504;
+    border-top: 1px solid #1c1410;
+    font-size: 0.88rem;
+    color: #8f9aa6;
+  }
+  .rodape__grid {
+    display: grid;
+    gap: 24px;
+  }
+  .rodape__logo {
+    display: block;
+    width: 150px;
+  }
+  .rodape p {
+    margin: 0;
+  }
+  .rodape__info {
+    display: grid;
+    gap: 4px;
+  }
+  .rodape a {
+    color: var(--aco-claro);
+    text-underline-offset: 3px;
+  }
+  .rodape a:hover {
+    color: var(--branco);
+  }
+  .rodape__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 22px;
+  }
+  .rodape__links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+  @media (min-width: 900px) {
+    .rodape__grid {
+      grid-template-columns: auto 1fr auto auto;
+      align-items: center;
+      gap: 40px;
+    }
+  }
+</style>

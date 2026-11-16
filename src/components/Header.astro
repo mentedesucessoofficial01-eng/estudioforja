@@ -1,0 +1,199 @@
+---
+import Logo from "./Logo.astro";
+import { wa, MENSAGENS } from "../data/site";
+const links = [
+  { href: "/#portfolio", texto: "Projetos" },
+  { href: "/#como-funciona", texto: "Como funciona" },
+  { href: "/#preco", texto: "Preço" },
+  { href: "/#duvidas", texto: "Dúvidas" },
+];
+---
+<header class="topo" data-topo>
+  <div class="container topo__barra">
+    <a class="topo__logo" href="/" aria-label="Estúdio Forja, início">
+      <Logo titulo="Estúdio Forja" />
+    </a>
+
+    <nav class="topo__nav" aria-label="Principal">
+      <ul>
+        {links.map((l) => <li><a href={l.href}>{l.texto}</a></li>)}
+      </ul>
+      <a class="btn btn--pequeno btn--brasa-contorno" href={wa(MENSAGENS.geral)} data-wa="menu"><span>Quero meu site</span></a>
+    </nav>
+
+    <button class="topo__menu" type="button" aria-expanded="false" aria-controls="menu-celular" data-menu-botao>
+      <span class="sr-only">Abrir menu</span>
+      <span class="topo__menu-linhas" aria-hidden="true"><i></i><i></i></span>
+    </button>
+  </div>
+
+  <div class="menu-celular" id="menu-celular" hidden data-menu>
+    <ul class="container">
+      {links.map((l) => <li><a href={l.href} data-menu-link>{l.texto}</a></li>)}
+      <li class="menu-celular__cta">
+        <a class="btn btn--brasa" href={wa(MENSAGENS.geral)} data-wa="menu"><span>Quero meu site</span></a>
+      </li>
+    </ul>
+  </div>
+</header>
+
+<style>
+  .topo {
+    position: fixed;
+    inset: 0 0 auto 0;
+    z-index: 50;
+    height: var(--header-h);
+    transition: transform 0.35s var(--ease);
+  }
+  /* fundo sólido pronto, só a opacidade muda ao rolar */
+  .topo::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--aco-escuro);
+    border-bottom: 1px solid var(--aco-linha);
+    opacity: 0;
+    transition: opacity 0.35s var(--ease);
+  }
+  :global(.is-rolado) .topo::before,
+  .topo.is-aberto::before {
+    opacity: 1;
+  }
+  .topo__barra {
+    position: relative;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+  }
+  .topo__logo {
+    display: block;
+    width: 146px;
+    flex: none;
+  }
+  .topo__nav {
+    display: none;
+  }
+  .topo__menu {
+    position: relative;
+    width: 48px;
+    height: 48px;
+    margin-right: -10px;
+    background: none;
+    border: 0;
+    color: var(--branco);
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .topo__menu-linhas {
+    position: absolute;
+    left: 12px;
+    right: 12px;
+    top: 50%;
+  }
+  .topo__menu-linhas i {
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: currentColor;
+    transition: transform 0.3s var(--ease);
+  }
+  .topo__menu-linhas i:first-child {
+    transform: translateY(-5px);
+  }
+  .topo__menu-linhas i:last-child {
+    transform: translateY(5px);
+    left: 8px;
+  }
+  .topo__menu[aria-expanded="true"] i:first-child {
+    transform: rotate(45deg);
+  }
+  .topo__menu[aria-expanded="true"] i:last-child {
+    transform: rotate(-45deg);
+    left: 0;
+  }
+
+  .menu-celular {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: var(--aco-escuro);
+    border-bottom: 1px solid var(--aco-linha);
+    padding: 8px 0 24px;
+  }
+  .menu-celular ul {
+    list-style: none;
+    margin: 0;
+  }
+  .menu-celular a:not(.btn) {
+    display: block;
+    padding: 14px 0;
+    font-family: var(--f-titulo);
+    font-size: 2rem;
+    line-height: 1;
+    letter-spacing: 0.02em;
+    color: var(--branco);
+    text-decoration: none;
+    border-bottom: 1px solid var(--aco-linha);
+  }
+  .menu-celular__cta {
+    padding-top: 20px;
+  }
+  .menu-celular__cta .btn {
+    width: 100%;
+  }
+
+  @media (min-width: 900px) {
+    .topo__logo {
+      width: 158px;
+    }
+    .topo__menu,
+    .menu-celular {
+      display: none !important;
+    }
+    .topo__nav {
+      display: flex;
+      align-items: center;
+      gap: 34px;
+    }
+    .topo__nav ul {
+      display: flex;
+      gap: 30px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .topo__nav ul a {
+      position: relative;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: var(--aco-claro);
+      padding-block: 8px;
+      transition: color 0.2s;
+    }
+    .topo__nav ul a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 1px;
+      background: var(--brasa);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.3s var(--ease);
+    }
+    .topo__nav ul a:hover {
+      color: var(--branco);
+    }
+    .topo__nav ul a:hover::after {
+      transform: scaleX(1);
+    }
+  }
+</style>

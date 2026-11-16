@@ -1,0 +1,16 @@
+MÍDIAS DO SITE: para trocar, substitua o arquivo mantendo o MESMO nome.
+(Os arquivos atuais são provisórios.)
+
+hero-16x9.mp4      vídeo do hero, computador (H.264, sem som, 5-10 s em loop)
+hero-9x16.mp4      vídeo do hero, celular
+hero-16x9.webp     poster do hero, computador (primeiro quadro do vídeo)
+hero-9x16.webp     poster do hero, celular
+fechamento-<largura>.avif/.webp     imagem do fechamento (computador: 960, 1280, 1672)
+fechamento-cel-<largura>.avif/.webp recorte da brasa para o celular (640, 900)
+(gerados a partir de midia-bruta/fechamento.png)
+
+portfolio/<projeto>.webp  poster de cada projeto (tela de celular)
+portfolio/<projeto>.mp4   gravação vertical de cada projeto (etapa posterior)
+
+Se os arquivos chegarem em outro formato (MOV, JPG, PNG), deixe-os em /midia
+e o Claude converte e comprime para estes nomes.
