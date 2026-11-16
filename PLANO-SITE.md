@@ -47,10 +47,10 @@ Progressão: Hero frio, só faíscas → Portfólio, o metal começa a brilhar �
 - Título: **Não precisa imaginar. [VEJA].**
 - Subtítulo: "Projetos criados pela Forja para mostrar como cada negócio pode se apresentar. Toque e navegue de verdade."
 - Ordem e endereços (por enquanto, até os subdomínios existirem):
-  1. **NAVALHA NEGRA**, Barbearia: https://navalhanegra.mentedesucessoofficial01.workers.dev/
-  2. **CLÍNICA DENTALIS**, Clínica odontológica: https://clinicadentalis.mentedesucessoofficial01.workers.dev/
-  3. **ROXÃO AÇAÍ**, Açaí: https://roxaoacai.mentedesucessoofficial01.workers.dev/
-  4. **VETOR**, Marca de energético, selo extra **CRIAÇÃO DE MARCA**: https://site-vetor-energetico.mentedesucessoofficial01.workers.dev/
+  1. **NAVALHA NEGRA**, Barbearia: https://navalhanegra.estudioforja.com.br/
+  2. **CLÍNICA DENTALIS**, Clínica odontológica: https://dentalis.estudioforja.com.br/
+  3. **ROXÃO AÇAÍ**, Açaí: https://roxao.estudioforja.com.br/
+  4. **VETOR**, Marca de energético, selo extra **CRIAÇÃO DE MARCA**: https://vetor.estudioforja.com.br/
 - Futuro: `navalhanegra.estudioforja.com.br`, `dentalis.estudioforja.com.br`, `roxao.estudioforja.com.br`, `vetor.estudioforja.com.br`. Deixar os endereços num único arquivo de dados, para trocar fácil.
 - Todos com selo discreto **PROJETO DEMONSTRATIVO**.
 - Cada card: categoria (aço-claro), nome (branco), celular em CSS com borda "fria" que **esquenta** (laranja) quando o card entra na tela, vídeo vertical de 5–8 s da rolagem real (sem som, em loop), poster instantâneo, link **VER SITE AO VIVO →**.
