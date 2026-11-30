@@ -12,7 +12,7 @@ interface Props {
   semIndexar?: boolean;
   flutuante?: boolean;
   /** Página de serviço (atendente, vídeos): topo simples, WhatsApp próprio e links do rodapé apontando para o site central. */
-  servico?: { waHref: string; dados?: Record<string, unknown> };
+  servico?: { waHref: string; dados?: Record<string, unknown>; url?: string };
 }
 const {
   titulo = SITE.titulo,
@@ -24,7 +24,7 @@ const {
 } = Astro.props;
 // em desenvolvimento os links ficam no localhost; publicado, as páginas de serviço apontam para o site central
 const base = servico && !import.meta.env.DEV ? SITE.url : "";
-const canonica = new URL(caminho.replace(/\/$/, "") || "/", SITE.url).href;
+const canonica = servico?.url ? `${servico.url}/` : new URL(caminho.replace(/\/$/, "") || "/", SITE.url).href;
 const og = new URL("/og.jpg", SITE.url).href;
 
 // Cloudflare Web Analytics (sem cookies). Preencher o token na publicação.

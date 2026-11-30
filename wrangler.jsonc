@@ -1,0 +1,13 @@
+// Configuração do Worker "estudioforja" na Cloudflare (deploy automático a cada push no main).
+// O worker.js decide qual página abrir em cada endereço (domínio principal e subdomínios de serviço).
+{
+  "name": "estudioforja",
+  "compatibility_date": "2026-11-01",
+  "main": "worker.js",
+  "build": { "command": "npm run build" },
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "run_worker_first": true
+  }
+}

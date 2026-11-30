@@ -10,13 +10,13 @@ const cartoes = [
     id: "atendente",
     titulo: "Atendente com IA no WhatsApp",
     texto: "Responde seus clientes na hora, 24 horas, e traz de volta quem não fechou.",
-    url: SERVICOS.atendente.url,
+    url: import.meta.env.DEV ? SERVICOS.atendente.url : SERVICOS.atendente.urlFutura,
   },
   {
     id: "videos",
     titulo: "Vídeos de propaganda",
     texto: "Vídeos curtos com narração para o seu status, Reels e anúncios.",
-    url: SERVICOS.videos.url,
+    url: import.meta.env.DEV ? SERVICOS.videos.url : SERVICOS.videos.urlFutura,
   },
 ];
 ---
