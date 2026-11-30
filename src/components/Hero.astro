@@ -1,8 +1,7 @@
 ---
 import Titulo from "./Titulo.astro";
-import Celular from "./Celular.astro";
 import IconeWhats from "./IconeWhats.astro";
-import { wa, MENSAGENS, MIDIA, PROJETO_HERO } from "../data/site";
+import { wa, MENSAGENS, MIDIA } from "../data/site";
 ---
 <section class="hero" id="topo" data-hero aria-labelledby="hero-titulo">
   <div class="hero__fundo" aria-hidden="true">
@@ -35,20 +34,11 @@ import { wa, MENSAGENS, MIDIA, PROJETO_HERO } from "../data/site";
       </div>
       <ul class="hero__confianca lista-faisca hero__entra" style="--i:4">
         <li><span class="faisca" aria-hidden="true"></span>Só paga depois de aprovar</li>
-        <li><span class="faisca" aria-hidden="true"></span>Prévia em até 7 dias úteis</li>
+        <li><span class="faisca" aria-hidden="true"></span>Prévia a partir de 4 dias</li>
         <li><span class="faisca" aria-hidden="true"></span>Sem mensalidade de hospedagem</li>
       </ul>
     </div>
 
-    <div class="hero__celular hero__entra" style="--i:3">
-      <Celular
-        poster={PROJETO_HERO.poster}
-        video={PROJETO_HERO.video}
-        alt={`Site ${PROJETO_HERO.nome}, criado pela Forja, aberto no celular`}
-        quente
-        prioridade
-      />
-    </div>
   </div>
 </section>
 
@@ -128,6 +118,8 @@ import { wa, MENSAGENS, MIDIA, PROJETO_HERO } from "../data/site";
     position: relative;
     display: grid;
     gap: 34px;
+    /* sem o celular: espaço para a batida do martelo aparecer abaixo do texto */
+    padding-bottom: 260px;
   }
   .hero__titulo {
     margin-bottom: 20px;

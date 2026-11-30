@@ -1,0 +1,193 @@
+---
+// Hero das páginas de serviço: o mesmo aço frio do site central (poster do hero, sem o vídeo),
+// faíscas leves e um celular em código à direita (conteúdo no <slot />).
+import Titulo from "./Titulo.astro";
+import IconeWhats from "./IconeWhats.astro";
+import { MIDIA } from "../data/site";
+interface Props {
+  pre: string;
+  titulo: string;
+  sub: string;
+  ctaHref: string;
+  ctaTexto: string;
+  waTag: string;
+  secHref?: string;
+  secTexto?: string;
+  secWaTag?: string;
+}
+const { pre, titulo, sub, ctaHref, ctaTexto, waTag, secHref, secTexto, secWaTag } = Astro.props;
+// sem celular (slot vazio): só o texto, com espaço para a batida do martelo aparecer embaixo
+const temCelular = Astro.slots.has("default");
+---
+<section class="hs" id="topo" data-hero aria-labelledby="hs-titulo">
+  <div class="hs__fundo" aria-hidden="true">
+    <picture>
+      <source media="(min-aspect-ratio: 1/1)" type="image/avif" srcset={MIDIA.heroPoster169.replace(".webp", ".avif")} />
+      <source media="(min-aspect-ratio: 1/1)" srcset={MIDIA.heroPoster169} />
+      <source type="image/avif" srcset={MIDIA.heroPoster916.replace(".webp", ".avif")} />
+      <img src={MIDIA.heroPoster916} alt="" width="720" height="1280" fetchpriority="high" decoding="async" />
+    </picture>
+    <canvas class="hs__faiscas" data-faiscas></canvas>
+    <div class="hs__veu"></div>
+  </div>
+
+  <div class:list={["container", "hs__grid", { "hs__grid--so-texto": !temCelular }]}>
+    <div class="hs__texto">
+      <p class="pre-titulo hs__entra" style="--i:0">
+        <span class="faisca faisca--fria" aria-hidden="true"></span>{pre}
+      </p>
+      <Titulo tag="h1" id="hs-titulo" tamanho="hero" class="hs__titulo hs__entra hs__entra--so-move" texto={titulo} />
+      <p class="texto-grande hs__sub hs__entra" style="--i:2">{sub}</p>
+      <div class="hs__botoes hs__entra hs__entra--so-move" style="--i:3">
+        <a class="btn btn--brasa" href={ctaHref} data-wa={waTag} data-cta-principal>
+          <IconeWhats /><span>{ctaTexto}</span>
+        </a>
+        {secHref && (
+          <a class="btn btn--contorno" href={secHref} data-wa={secWaTag}><span>{secTexto}</span></a>
+        )}
+      </div>
+    </div>
+
+    {temCelular && (
+      <div class="hs__celular hs__entra" style="--i:3">
+        <slot />
+      </div>
+    )}
+  </div>
+</section>
+
+<style>
+  .hs {
+    position: relative;
+    padding-top: calc(var(--header-h) + 26px);
+    overflow: hidden;
+    background: var(--aco-escuro);
+    isolation: isolate;
+  }
+  .hs__fundo {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+  }
+  .hs__fundo img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .hs__faiscas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+  .hs__veu {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, var(--aco-escuro) 0%, rgba(15, 20, 26, 0.88) 30%, rgba(15, 20, 26, 0.6) 70%, var(--aco-escuro) 100%);
+  }
+  .hs__grid {
+    position: relative;
+    display: grid;
+    gap: 30px;
+  }
+  .hs :global(.hs__titulo) {
+    margin-bottom: 20px;
+    --i: 1;
+  }
+  .hs__sub {
+    margin-bottom: 26px;
+    text-shadow: 0 1px 10px rgba(5, 7, 10, 0.9);
+  }
+  .hs__grid--so-texto {
+    padding-bottom: 260px;
+  }
+  .hs__botoes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .hs__botoes .btn {
+    flex: 1 1 100%;
+  }
+  .hs__botoes .btn--contorno {
+    min-height: 48px;
+  }
+
+  /* celular: parcialmente visível, saindo da base */
+  .hs__celular {
+    display: flex;
+    justify-content: center;
+    height: 560px;
+    margin: 0 calc(var(--gutter) * -1);
+    overflow: hidden;
+    padding-top: 8px;
+    -webkit-mask-image: linear-gradient(180deg, #000 88%, transparent 100%);
+    mask-image: linear-gradient(180deg, #000 78%, transparent 100%);
+  }
+  .hs__celular :global(.celular) {
+    max-width: 268px;
+  }
+
+  @media (min-width: 900px) {
+    .hs {
+      padding-top: calc(var(--header-h) + 40px);
+      min-height: min(100svh, 940px);
+      display: flex;
+      align-items: center;
+    }
+    .hs__veu {
+      background:
+        linear-gradient(90deg, rgba(15, 20, 26, 0.92) 0%, rgba(15, 20, 26, 0.7) 50%, rgba(15, 20, 26, 0.35) 80%),
+        linear-gradient(180deg, transparent 70%, var(--aco-escuro) 100%);
+    }
+    .hs__grid {
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr);
+      align-items: center;
+      gap: 40px;
+      padding-bottom: 64px;
+    }
+    .hs :global(.hs__titulo) {
+      font-size: clamp(4.4rem, 7vw, 7.6rem);
+    }
+    .hs__sub {
+      max-width: 36ch;
+    }
+    .hs__botoes .btn {
+      flex: 0 0 auto;
+      min-width: 236px;
+    }
+    .hs__celular {
+      height: auto;
+      margin: 0;
+      overflow: visible;
+      padding-top: 0;
+      -webkit-mask-image: none;
+      mask-image: none;
+    }
+    .hs__celular :global(.celular) {
+      max-width: 300px;
+    }
+  }
+
+  .hs__entra {
+    animation: hs-entra 0.9s var(--ease-forte) both;
+    animation-delay: calc(var(--i, 0) * 110ms + 80ms);
+  }
+  .hs__entra--so-move {
+    animation-name: hs-move;
+  }
+  @keyframes hs-entra {
+    from {
+      opacity: 0;
+      transform: translate3d(0, 22px, 0);
+    }
+  }
+  @keyframes hs-move {
+    from {
+      transform: translate3d(0, 22px, 0);
+    }
+  }
+</style>

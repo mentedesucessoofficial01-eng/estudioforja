@@ -6,6 +6,22 @@ import Titulo from "./Titulo.astro";
 import Logo from "./Logo.astro";
 import IconeWhats from "./IconeWhats.astro";
 import { wa, MENSAGENS } from "../data/site";
+interface Props {
+  titulo?: string;
+  destaque?: string;
+  ctaHref?: string;
+  ctaTexto?: string;
+  waTag?: string;
+  inicio?: string; // para onde a logo leva
+}
+const {
+  titulo = "Seu negócio já é bom. Falta o mundo [VER].",
+  destaque = "Você vê pronto. Depois paga.",
+  ctaHref = wa(MENSAGENS.geral),
+  ctaTexto = "Quero meu site",
+  waTag = "fechamento",
+  inicio = "/",
+} = Astro.props;
 const m = "/midia/fechamento";
 ---
 <section class="fechamento" id="fechamento" aria-labelledby="fechamento-titulo">
@@ -26,13 +42,13 @@ const m = "/midia/fechamento";
   <div class="fechamento__veu" aria-hidden="true"></div>
 
   <div class="container fechamento__conteudo">
-    <a class="fechamento__logo" href="/" aria-label="Estúdio Forja" data-reveal="up" style="--i:0">
+    <a class="fechamento__logo" href={inicio} aria-label="Estúdio Forja" data-reveal="up" style="--i:0">
       <Logo titulo="Estúdio Forja" />
     </a>
-    <Titulo id="fechamento-titulo" texto="Seu negócio já é bom. Falta o mundo [VER]." reveal="up" i={1} />
-    <p class="fechamento__destaque" data-reveal="up" style="--i:2">Você vê pronto. Depois paga.</p>
-    <a class="btn btn--brasa fechamento__btn" href={wa(MENSAGENS.geral)} data-wa="fechamento" data-cta-principal data-reveal="scale" style="--i:3">
-      <IconeWhats /><span>Quero meu site</span>
+    <Titulo id="fechamento-titulo" texto={titulo} reveal="up" i={1} />
+    {destaque && <p class="fechamento__destaque" data-reveal="up" style="--i:2">{destaque}</p>}
+    <a class="btn btn--brasa fechamento__btn" href={ctaHref} data-wa={waTag} data-cta-principal data-reveal="scale" style="--i:3">
+      <IconeWhats /><span>{ctaTexto}</span>
     </a>
     <p class="fechamento__slogan" data-reveal="up" style="--i:4">
       <span class="faisca" aria-hidden="true"></span>Presença digital forjada para vender.

@@ -20,7 +20,6 @@ import { PROJETOS, comRef, wa, MENSAGENS } from "../data/site";
         <li class="projeto" data-reveal="rise" style={`--i:${i}`} data-slide>
           <div class="projeto__selos">
             <span class="selo">Projeto demonstrativo</span>
-            {p.selo && <span class="selo selo--quente">{p.selo}</span>}
           </div>
           <Celular
             class="projeto__celular"
@@ -28,7 +27,7 @@ import { PROJETOS, comRef, wa, MENSAGENS } from "../data/site";
             video={p.video}
             alt={`Site ${p.nome}, criado pela Forja, aberto no celular`}
           />
-          <p class="projeto__categoria">{p.categoria}</p>
+          <p class="projeto__categoria">{p.categoria}{p.selo && <span class="projeto__extra"> · {p.selo}</span>}</p>
           <h3 class="projeto__nome">{p.nome}</h3>
           <a class="projeto__link" href={comRef(p.url)} data-ao-vivo={p.id}>
             Ver site ao vivo <span aria-hidden="true">→</span>
@@ -56,8 +55,13 @@ import { PROJETOS, comRef, wa, MENSAGENS } from "../data/site";
 
   /* ---------- celular: carrossel ---------- */
   .portfolio__trilho {
+    margin-block: -72px -62px;
     overflow-x: auto;
-    scroll-snap-type: x mandatory;
+    /* nunca rola na vertical: o dedo que sobe ou desce aqui move a página, não a faixa */
+    overflow-y: hidden;
+    scroll-snap-type: x proximity;
+    overscroll-behavior-x: contain;
+    touch-action: pan-x pan-y;
     scroll-padding-inline: var(--gutter);
     scrollbar-width: none;
     -webkit-overflow-scrolling: touch;
@@ -71,7 +75,9 @@ import { PROJETOS, comRef, wa, MENSAGENS } from "../data/site";
     gap: 18px;
     list-style: none;
     margin: 0;
-    padding: 18px var(--gutter) 8px;
+    /* folga em cima e embaixo: o brilho laranja dos celulares se espalha e some no fundo,
+       sem ser cortado em linha reta pela faixa que desliza */
+    padding: 90px var(--gutter) 70px;
     width: max-content;
   }
   .projeto {
@@ -103,6 +109,9 @@ import { PROJETOS, comRef, wa, MENSAGENS } from "../data/site";
     color: var(--aco-claro);
     border: 1px solid var(--aco-linha);
     background: rgba(15, 20, 26, 0.6);
+  }
+  .projeto__extra {
+    color: var(--brasa);
   }
   .selo--quente {
     color: var(--brasa);
@@ -200,11 +209,15 @@ import { PROJETOS, comRef, wa, MENSAGENS } from "../data/site";
     }
     /* reserva duas linhas de selos: os celulares ficam alinhados mesmo com o selo extra */
     .projeto__selos {
-      min-height: 56px;
-      align-content: flex-end;
+      min-height: 26px;
     }
     .portfolio__pontos {
       display: none;
+    }
+  }
+  @media (max-width: 899px) {
+    :global(.js) .portfolio__trilho [data-reveal] {
+      transform: none;
     }
   }
 </style>

@@ -1,0 +1,157 @@
+---
+// OUTROS SERVIÇOS (briefing de 29/11): entre o Léo e o FAQ. Aparece uma vez só na página principal,
+// 2 cartões discretos (menores que os do portfólio), sem preço. Cada um abre a página do serviço.
+// O fundo fica no aço-escuro porque a seção do Léo, logo acima, já usa o tom alternativo com o corte diagonal:
+// duas seções alternativas seguidas virariam um bloco só e perderiam a divisão.
+import Titulo from "./Titulo.astro";
+import { SERVICOS } from "../data/site";
+const cartoes = [
+  {
+    id: "atendente",
+    titulo: "Atendente com IA no WhatsApp",
+    texto: "Responde seus clientes na hora, 24 horas, e traz de volta quem não fechou.",
+    url: SERVICOS.atendente.url,
+  },
+  {
+    id: "videos",
+    titulo: "Vídeos de propaganda",
+    texto: "Vídeos curtos com narração para o seu status, Reels e anúncios.",
+    url: SERVICOS.videos.url,
+  },
+];
+---
+<section class="secao outros" id="outros-servicos" aria-labelledby="outros-titulo" style="--calor:0.4">
+  <div class="container">
+    <header class="outros__topo">
+      <Titulo id="outros-titulo" texto="A Forja também [CUIDA] do resto." tamanho="medio" reveal="left" />
+      <p class="outros__sub" data-reveal="left" style="--i:1">Além do site, dois serviços para o seu negócio vender mais.</p>
+    </header>
+
+    <ul class="outros__lista" role="list">
+      {cartoes.map((c, i) => (
+        <li data-reveal="up" style={`--i:${i}`}>
+          <a class="servico" href={c.url} data-servico={c.id}>
+            <svg class="servico__icone" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+              {c.id === "atendente" ? (<>
+                <path d="M6 9h30v21H19l-8 8v-8H6z" />
+                <path d="M13 17h16M13 23h10" />
+                <path class="q" d="M46 3l-8 6 3 .2-.3 3.3z" />
+              </>) : (<>
+                <path d="M6 8h30v30H6z" />
+                <path d="M17 15l11 8-11 8z" />
+                <path class="q" d="M46 3l-8 6 3 .2-.3 3.3z" />
+              </>)}
+            </svg>
+            <h3 class="servico__titulo">{c.titulo}</h3>
+            <p class="servico__texto">{c.texto}</p>
+            <span class="servico__link">Conhecer <span aria-hidden="true">→</span></span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .outros__topo {
+    display: grid;
+    gap: 14px;
+    margin-bottom: 36px;
+    max-width: 640px;
+  }
+  .outros__sub {
+    margin: 0;
+    color: #c6ced6;
+  }
+  .outros__lista {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 14px;
+  }
+  .servico {
+    --c: 16px;
+    position: relative;
+    display: grid;
+    grid-template-columns: 44px 1fr;
+    column-gap: 18px;
+    padding: 24px 22px;
+    text-decoration: none;
+    background: linear-gradient(160deg, #19212a, #131920 70%);
+    clip-path: polygon(var(--c) 0, 100% 0, 100% calc(100% - var(--c)), calc(100% - var(--c)) 100%, 0 100%, 0 var(--c));
+    -webkit-tap-highlight-color: transparent;
+    transition: transform 0.25s var(--ease);
+  }
+  .servico::before {
+    content: "";
+    position: absolute;
+    left: var(--c);
+    top: 0;
+    width: 46px;
+    height: 2px;
+    background: linear-gradient(90deg, var(--brasa), rgba(255, 94, 26, 0));
+  }
+  .servico:active {
+    transform: scale(0.98);
+  }
+  .servico__icone {
+    grid-row: span 3;
+    width: 44px;
+    height: 44px;
+    stroke: var(--aco-claro);
+    stroke-width: 2;
+    stroke-linejoin: miter;
+    stroke-linecap: square;
+  }
+  .servico__icone .q {
+    fill: var(--brasa);
+    stroke: none;
+  }
+  .servico__titulo {
+    margin: 0 0 6px;
+    font-family: var(--f-titulo);
+    font-weight: 400;
+    font-size: 1.7rem;
+    line-height: 1;
+    letter-spacing: 0.01em;
+    text-transform: uppercase;
+    color: var(--branco);
+  }
+  .servico__texto {
+    margin: 0 0 14px;
+    font-size: 0.95rem;
+    line-height: 1.55;
+    color: #c0c8d0;
+  }
+  .servico__link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 32px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--brasa);
+  }
+  .servico__link span {
+    transition: transform 0.25s var(--ease);
+  }
+  @media (hover: hover) {
+    .servico:hover .servico__link span {
+      transform: translateX(4px);
+    }
+  }
+
+  @media (min-width: 900px) {
+    .outros__lista {
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      max-width: 1000px;
+    }
+    .servico {
+      padding: 30px 28px;
+    }
+  }
+</style>

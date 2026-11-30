@@ -7,3 +7,4 @@ dist/
 midia-bruta/
 revisao/
 __pycache__/
+.claude/

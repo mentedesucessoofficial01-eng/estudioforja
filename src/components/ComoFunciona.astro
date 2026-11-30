@@ -4,18 +4,38 @@
 import Titulo from "./Titulo.astro";
 import IconeWhats from "./IconeWhats.astro";
 import { wa, MENSAGENS } from "../data/site";
-const etapas = [
+type Etapa = { n: string; t: string; d: string; destaque?: boolean };
+interface Props {
+  id?: string;
+  titulo?: string;
+  etapas?: Etapa[];
+  ctaHref?: string;
+  ctaTexto?: string;
+  waTag?: string;
+  calor?: number;
+}
+const padrao: Etapa[] = [
   { n: "01", t: "Conversa", d: "Você conta sobre o seu negócio para o Léo." },
   { n: "02", t: "Material", d: "Você envia fotos, logo e informações necessárias. O restante fica com a Forja." },
   { n: "03", t: "Criação", d: "Seu site é desenvolvido individualmente, de acordo com o seu negócio." },
-  { n: "04", t: "Prévia", d: "Em até 7 dias úteis após receber todos os materiais necessários, você recebe o link e navega pelo site no seu próprio celular." },
+  { n: "04", t: "Prévia", d: "A partir de 4 dias depois de fechar, com todo o material em mãos, você recebe o link e navega pelo site no seu próprio celular." },
   { n: "05", t: "Você aprova", d: "Você avalia a prévia e pede os ajustes até ficar do seu jeito. Se não gostar e decidir não aprovar, não paga nada.", destaque: true },
   { n: "06", t: "No ar", d: "Depois da aprovação e do pagamento, o projeto é transferido para o seu nome e publicado no seu domínio." },
 ];
+const {
+  id = "como-funciona",
+  titulo = "Você vê pronto. [DEPOIS] paga.",
+  etapas = padrao,
+  ctaHref = wa(MENSAGENS.geral),
+  ctaTexto = "Quero meu site",
+  waTag = "como-funciona",
+  calor = 0.36,
+} = Astro.props;
+const colunas = etapas.length;
 ---
-<section class="secao como" id="como-funciona" aria-labelledby="como-titulo" style="--calor:0.36">
+<section class="secao como" id={id} aria-labelledby={`${id}-titulo`} style={`--calor:${calor};--colunas:${colunas}`}>
   <div class="container">
-    <Titulo id="como-titulo" texto="Você vê pronto. [DEPOIS] paga." reveal="scale" class="como__titulo" />
+    <Titulo id={`${id}-titulo`} texto={titulo} reveal="scale" class="como__titulo" />
 
     <ol class="linha" role="list">
       {etapas.map((e, i) => (
@@ -29,8 +49,8 @@ const etapas = [
     </ol>
 
     <div class="como__cta" data-reveal="up">
-      <a class="btn btn--brasa" href={wa(MENSAGENS.geral)} data-wa="como-funciona" data-cta-principal>
-        <IconeWhats /><span>Quero meu site</span>
+      <a class="btn btn--brasa" href={ctaHref} data-wa={waTag} data-cta-principal>
+        <IconeWhats /><span>{ctaTexto}</span>
       </a>
     </div>
   </div>
@@ -161,7 +181,7 @@ const etapas = [
   /* ---------- horizontal (computador) ---------- */
   @media (min-width: 1100px) {
     .linha {
-      grid-template-columns: repeat(6, minmax(0, 1fr));
+      grid-template-columns: repeat(var(--colunas, 6), minmax(0, 1fr));
       gap: 22px;
       padding-top: 40px;
     }

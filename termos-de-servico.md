@@ -49,7 +49,7 @@ Pelo valor de **R$ 1.000,00**, o estúdio cria:
 
 ## 4. Prazo
 
-- A prévia é entregue em **até 7 (sete) dias úteis**, contados a partir do dia em que o estúdio recebe **todo** o material. Material incompleto ou enviado aos poucos adia o início.
+- A prévia é entregue **a partir de 4 (quatro) dias** depois do fechamento, na data combinada, desde que **todo** o material chegue até 2 (dois) dias antes dessa data. Material incompleto ou enviado aos poucos adia o início.
 - Os projetos entram na agenda por ordem de chegada. Ao fechar, você recebe uma data prevista de entrega.
 - Se o material não for enviado em até **5 dias** depois de fechar o projeto, a data reservada é liberada para outro cliente, e uma nova data é marcada quando o material chegar.
 - Atrasos por motivo de força maior (doença, falta de energia ou de internet, problemas em serviços de terceiros) serão avisados assim que possível, com uma nova previsão.

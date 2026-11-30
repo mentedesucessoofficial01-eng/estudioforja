@@ -11,6 +11,8 @@ interface Props {
   caminho?: string;
   semIndexar?: boolean;
   flutuante?: boolean;
+  /** Página de serviço (atendente, vídeos): topo simples, WhatsApp próprio e links do rodapé apontando para o site central. */
+  servico?: { waHref: string; dados?: Record<string, unknown> };
 }
 const {
   titulo = SITE.titulo,
@@ -18,7 +20,10 @@ const {
   caminho = Astro.url.pathname,
   semIndexar = false,
   flutuante = true,
+  servico,
 } = Astro.props;
+// em desenvolvimento os links ficam no localhost; publicado, as páginas de serviço apontam para o site central
+const base = servico && !import.meta.env.DEV ? SITE.url : "";
 const canonica = new URL(caminho.replace(/\/$/, "") || "/", SITE.url).href;
 const og = new URL("/og.jpg", SITE.url).href;
 
@@ -74,7 +79,7 @@ const dados = {
     <meta property="og:image:alt" content="Estúdio Forja: presença digital forjada para vender." />
     <meta name="twitter:card" content="summary_large_image" />
 
-    <script type="application/ld+json" set:html={JSON.stringify(dados)} />
+    <script type="application/ld+json" set:html={JSON.stringify(servico?.dados ?? dados)} />
 
     <!-- marca a página como "com JS" antes de pintar; se o script principal falhar, mostra tudo -->
     <script is:inline>
@@ -86,12 +91,12 @@ const dados = {
   </head>
   <body>
     <a class="pular" href="#conteudo">Pular para o conteúdo</a>
-    <Header />
+    <Header servico={!!servico} base={base} />
     <main id="conteudo">
       <slot />
     </main>
-    <Rodape />
-    {flutuante && <Flutuante />}
+    <Rodape base={base} voltar={!!servico} waHref={servico?.waHref} />
+    {flutuante && <Flutuante href={servico?.waHref} />}
 
     <script>
       import "../scripts/main.ts";

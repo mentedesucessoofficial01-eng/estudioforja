@@ -98,3 +98,34 @@ export const MIDIA = {
   inicio169: String(17 / 24),
   inicio916: String(16 / 24),
 };
+
+/* ---------- Outros serviços (briefing de 29/11) ----------
+   Cada serviço tem a sua página. Enquanto os subdomínios não existem, ela abre em /atendente e /videos;
+   quando o Pedro autorizar os subdomínios, trocar `url` por `urlFutura`. */
+export const SERVICOS = {
+  atendente: {
+    url: "/atendente",
+    urlFutura: "https://atendente.estudioforja.com.br",
+    mensagemQuero: "Olá! Vim pela página do atendente com IA e quero um para o meu negócio.",
+    mensagemLeo: "Oi, Léo! Vim pela página do atendente com IA e quero ver como você atende.",
+  },
+  videos: {
+    url: "/videos",
+    urlFutura: "https://videos.estudioforja.com.br",
+    mensagemQuero: "Olá! Vim pela página de vídeos e quero vídeos para o meu negócio.",
+  },
+} as const;
+
+export type VideoGaleria = {
+  id: string;
+  ramo: string;          // selo discreto (ex.: Turismo)
+  poster: string | null; // imagem 9:16; null = placeholder até o vídeo real chegar
+  video: string | null;  // MP4 vertical 9:16 (com som)
+};
+
+/** Galeria da página de vídeos: trocar poster/video quando os arquivos reais chegarem (public/midia/videos/). */
+export const VIDEOS_GALERIA: VideoGaleria[] = [
+  { id: "zunn", ramo: "Energético · marca fictícia", poster: "/midia/videos/zunn.webp", video: "/midia/videos/zunn.mp4" },
+  { id: "brabo", ramo: "Hamburgueria · marca fictícia", poster: "/midia/videos/brabo.webp", video: "/midia/videos/brabo.mp4" },
+  { id: "turismo-foz", ramo: "Turismo", poster: "/midia/videos/turismo-foz.webp", video: "/midia/videos/turismo-foz.mp4" },
+];

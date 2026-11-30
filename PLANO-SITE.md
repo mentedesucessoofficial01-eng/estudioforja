@@ -38,7 +38,7 @@ Progressão: Hero frio, só faíscas → Portfólio, o metal começa a brilhar �
 - Título: **Seu site pronto [ANTES] de você pagar.**
 - Subtítulo: "Criamos o site do seu negócio. Você vê funcionando no seu celular, aprova e só então paga."
 - Botões: **QUERO MEU SITE** (laranja, principal) · **VER PROJETOS** (secundário, contorno; rola até o portfólio)
-- Faixa de confiança logo abaixo: "Só paga depois de aprovar" · "Prévia em até 7 dias úteis" · "Sem mensalidade de hospedagem"
+- Faixa de confiança logo abaixo: "Só paga depois de aprovar" · "Prévia a partir de 4 dias" · "Sem mensalidade de hospedagem"
 - Visual: **vídeo de fundo FRIO**: aço escuro em close, luz cinza-azulada, UMA batida de martelo soltando poucas faíscas laranja. Escurecido para o texto branco ficar legível. Arquivos em `/midia` (versão 16:9 e 9:16 + poster). Até chegarem, usar um placeholder de gradiente de aço escuro.
 - Sobre o vídeo: um **celular construído em código** (moldura metálica com borda de luz laranja) exibindo a **gravação real** de um dos projetos do portfólio. Não usar telas geradas por IA.
 - Ordem no celular: logo → pré-título → título → subtítulo → botão principal → celular com o site, parcialmente visível. O CTA principal aparece **sem rolar**. Título e botão são texto renderizado na hora: o vídeo nunca segura o conteúdo.
@@ -70,7 +70,7 @@ Progressão: Hero frio, só faíscas → Portfólio, o metal começa a brilhar �
   - **01 — CONVERSA:** "Você conta sobre o seu negócio para o Léo."
   - **02 — MATERIAL:** "Você envia fotos, logo e informações necessárias. O restante fica com a Forja."
   - **03 — CRIAÇÃO:** "Seu site é desenvolvido individualmente, de acordo com o seu negócio."
-  - **04 — PRÉVIA:** "Em até 7 dias úteis após receber todos os materiais necessários, você recebe o link e navega pelo site no seu próprio celular."
+  - **04 — PRÉVIA:** "A partir de 4 dias depois de fechar, com todo o material em mãos, você recebe o link e navega pelo site no seu próprio celular."
   - **05 — VOCÊ APROVA** (maior destaque, aceso em laranja): "Você avalia a prévia e pede os ajustes até ficar do seu jeito. Se não gostar e decidir não aprovar, não paga nada."
   - **06 — NO AR:** "Depois da aprovação e do pagamento, o projeto é transferido para o seu nome e publicado no seu domínio."
 - Botão: **QUERO MEU SITE**
@@ -118,8 +118,8 @@ Progressão: Hero frio, só faíscas → Portfólio, o metal começa a brilhar �
   10. **O site fica no meu nome?** Sim. Depois da aprovação e do pagamento, o projeto vai para as suas contas e é publicado no seu domínio. Você mantém o controle.
   11. **Posso alterar o site depois de publicado?** Sim. Cada pedido de alteração custa R$ 200: você junta tudo o que quer mudar (textos, fotos, preços, horários, contatos, links, itens do cardápio ou serviços) e manda de uma vez. Erros causados pela Forja são corrigidos sem custo. Seções ou páginas novas e mudanças de visual recebem orçamento próprio.
   12. **Meu site vai aparecer em primeiro no Google?** Ninguém pode garantir posição no Google. O site sai com a estrutura básica de SEO para os buscadores entenderem o conteúdo, mas o resultado depende de vários fatores externos.
-  13. **Quanto tempo demora?** A prévia fica pronta em até 7 dias úteis depois que a Forja recebe todo o material. Os projetos seguem a ordem de chegada.
-  14. **Vocês fazem loja virtual ou agendamento?** O serviço padrão é o site de apresentação do negócio. Loja virtual, agendamento e outras funcionalidades especiais são avaliados e orçados à parte.
+  13. **Quanto tempo demora?** A prévia fica pronta a partir de 4 dias depois de fechar, com todo o material enviado até 2 dias antes da data marcada. Os projetos seguem a ordem de chegada.
+  14. **Vocês fazem loja virtual ou agendamento?** O serviço padrão é o site de apresentação do negócio. Loja virtual, agendamento e outras funcionalidades especiais são avaliados e orçados à parte. Também fazemos atendente com IA no WhatsApp e vídeos de propaganda: veja em Outros serviços.
 - Botões do FAQ usam a mensagem de "Dúvida".
 
 ### SEÇÃO 09 — FECHAMENTO
@@ -169,4 +169,4 @@ Número: `https://wa.me/554591164764`. Texto pré-preenchido (codificado com enc
 - Nada de publicar, criar contas ou mexer em DNS sem autorização.
 
 ## 11. Regras comerciais que a copy deve respeitar
-R$ 1.000 · pagamento só depois de aprovar a prévia · Pix/boleto sem acréscimo · cartão até 12x com juros da plataforma por conta do cliente · domínio à parte, no nome do cliente · hospedagem gratuita · prévia em até 7 dias úteis após todo o material · ordem de chegada · feito por uma pessoa real · Léo é IA e diz que é · alterações R$ 200 por pedido agrupado · logo: melhorar R$ 150 / nova R$ 300 · erro da Forja corrigido de graça · funcionalidades especiais com orçamento à parte · a Forja não faz Google Meu Negócio, anúncios nem redes sociais.
+R$ 1.000 · pagamento só depois de aprovar a prévia · Pix/boleto sem acréscimo · cartão até 12x com juros da plataforma por conta do cliente · domínio à parte, no nome do cliente · hospedagem gratuita · prévia a partir de 4 dias depois de fechar (material até 2 dias antes) · ordem de chegada · feito por uma pessoa real · Léo é IA e diz que é · alterações R$ 200 por pedido agrupado · logo: melhorar R$ 150 / nova R$ 300 · erro da Forja corrigido de graça · funcionalidades especiais com orçamento à parte · a Forja não faz Google Meu Negócio, anúncios nem redes sociais.

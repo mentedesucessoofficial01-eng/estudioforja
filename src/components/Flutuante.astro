@@ -1,8 +1,10 @@
 ---
 import IconeWhats from "./IconeWhats.astro";
 import { wa, MENSAGENS } from "../data/site";
+interface Props { href?: string }
+const { href = wa(MENSAGENS.geral) } = Astro.props;
 ---
-<a class="flutuante" href={wa(MENSAGENS.geral)} data-flutuante data-wa="flutuante" aria-label="Falar no WhatsApp">
+<a class="flutuante" href={href} data-flutuante data-wa="flutuante" aria-label="Falar no WhatsApp">
   <IconeWhats />
 </a>
 

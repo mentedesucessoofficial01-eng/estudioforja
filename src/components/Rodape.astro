@@ -1,18 +1,21 @@
 ---
 import Logo from "./Logo.astro";
 import { wa, MENSAGENS, SITE } from "../data/site";
+interface Props { base?: string; voltar?: boolean; waHref?: string }
+const { base = "", voltar = false, waHref = wa(MENSAGENS.geral) } = Astro.props;
 const ano = new Date().getFullYear();
 ---
 <footer class="rodape">
   <div class="container rodape__grid">
-    <a class="rodape__logo" href="/" aria-label="Estúdio Forja, início"><Logo titulo="Estúdio Forja" /></a>
+    <a class="rodape__logo" href={`${base}/`} aria-label="Estúdio Forja, início"><Logo titulo="Estúdio Forja" /></a>
     <div class="rodape__info">
       <p>{SITE.cidade} ({SITE.uf})</p>
-      <p>Atendimento 100% online via <a href={wa(MENSAGENS.geral)} data-wa="rodape">WhatsApp</a></p>
+      <p>Atendimento 100% online via <a href={waHref} data-wa="rodape">WhatsApp</a></p>
     </div>
     <nav class="rodape__links" aria-label="Documentos">
-      <a href="/privacidade">Política de Privacidade</a>
-      <a href="/termos">Termos de Serviço</a>
+      {voltar && <a href={`${base}/`}>← Voltar ao Estúdio Forja</a>}
+      <a href={`${base}/privacidade`}>Política de Privacidade</a>
+      <a href={`${base}/termos`}>Termos de Serviço</a>
     </nav>
     <p class="rodape__copy">© {ano} Estúdio Forja</p>
   </div>

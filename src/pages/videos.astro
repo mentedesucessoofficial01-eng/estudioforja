@@ -1,0 +1,320 @@
+---
+// PÁGINA DOS VÍDEOS DE PROPAGANDA (briefing de 29/11). Futuro endereço: videos.estudioforja.com.br
+// Um assunto só, um botão principal só (QUERO MEUS VÍDEOS). Preço sob consulta.
+// Cuidado com a copy: a Forja PRODUZ o vídeo; não gerencia anúncios, não posta pelo cliente, não promete seguidores nem vendas.
+// Os vídeos reais entram em src/data/site.ts (VIDEOS_GALERIA) + public/midia/videos/. Até lá, placeholders 9:16.
+import Base from "../layouts/Base.astro";
+import HeroServico from "../components/HeroServico.astro";
+import Celular from "../components/Celular.astro";
+import Titulo from "../components/Titulo.astro";
+import Blocos from "../components/Blocos.astro";
+import ComoFunciona from "../components/ComoFunciona.astro";
+import CartaoPreco from "../components/CartaoPreco.astro";
+import Fechamento from "../components/Fechamento.astro";
+import { SITE, SERVICOS, VIDEOS_GALERIA, wa } from "../data/site";
+
+const quero = wa(SERVICOS.videos.mensagemQuero);
+const inicio = import.meta.env.DEV ? "/" : SITE.url;
+// os vídeos ficam só na galeria (nada repetido no topo); sem vídeos, a galeria não aparece
+const mostrarGaleria = VIDEOS_GALERIA.some((v) => v.video);
+
+const faisca = '<path class="q" d="M46 3l-7 5 2.5.2-.2 2.8z" />';
+const usos = [
+  { t: "Status que chama atenção", d: "Seu cliente vê no status e lembra de você.", icone: `<path d="M24 6a18 18 0 1 1 0 36 18 18 0 0 1 0-36z" stroke-dasharray="9 4"/><path d="M20 17l10 7-10 7z"/>${faisca}` },
+  { t: "Reels e stories", d: "Conteúdo pronto para o Instagram, no formato certo.", icone: `<path d="M14 4h20v40H14z"/><path d="M14 12h20M14 36h20"/><path d="M21 20l7 4-7 4z"/>${faisca}` },
+  { t: "Anúncios", d: "Vídeo com cara profissional para impulsionar.", icone: `<path d="M6 18h8l18-10v32L14 30H6z"/><path d="M14 30l4 12h6l-3-11"/>${faisca}` },
+  { t: "Promoções e datas", d: "Black Friday, Natal, inauguração, lançamento de produto.", icone: `<path d="M6 10h36v32H6z"/><path d="M6 19h36M15 5v9M33 5v9"/><path d="M24 24l2.5 5 5.5.8-4 3.9.9 5.5-4.9-2.6-4.9 2.6.9-5.5-4-3.9 5.5-.8z"/>${faisca}` },
+];
+
+const etapas = [
+  { n: "01", t: "Ideia", d: "Você conta o que quer divulgar: produto, promoção ou data." },
+  { n: "02", t: "Roteiro", d: "A Forja cria o roteiro, as imagens, a narração e a música." },
+  { n: "03", t: "Aprovação", d: "Você vê o vídeo pronto e pede ajuste se precisar.", destaque: true },
+  { n: "04", t: "Postar", d: "Você recebe o arquivo pronto para postar onde quiser." },
+];
+
+const dados = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  name: "Vídeos de propaganda",
+  serviceType: "Produção de vídeos curtos de propaganda com narração e música",
+  provider: { "@type": "ProfessionalService", name: SITE.nome, url: SITE.url },
+  areaServed: { "@type": "Country", name: "Brasil" },
+};
+---
+<Base
+  titulo="Vídeos de propaganda · Estúdio Forja"
+  descricao="Vídeos curtos, com narração e música, para o status do WhatsApp, os Reels e os anúncios do seu negócio. A Forja cria o roteiro, as imagens e a narração."
+  servico={{ waHref: quero, dados }}
+>
+  <HeroServico
+    pre="Estúdio Forja · Vídeos de propaganda"
+    titulo="Seu negócio em vídeo, [PRONTO] para postar."
+    sub="Vídeos curtos, com narração e música, feitos para o status do WhatsApp, os Reels e os anúncios do seu negócio."
+    ctaHref={quero}
+    ctaTexto="Quero meus vídeos"
+    waTag="videos-hero"
+  />
+
+  {mostrarGaleria && <section class="secao galeria" id="galeria" aria-labelledby="galeria-titulo" style="--calor:0.2">
+    <div class="container">
+      <Titulo id="galeria-titulo" texto="Veja o que a Forja já [CRIOU]." reveal="left" class="galeria__titulo" />
+    </div>
+
+    <div class="galeria__trilho" data-carrossel tabindex="-1">
+      <ul class="galeria__lista" role="list" style={`--qtd:${VIDEOS_GALERIA.length}`}>
+        {VIDEOS_GALERIA.map((v, i) => (
+          <li class="item-video" data-reveal="rise" style={`--i:${i}`} data-slide>
+            <span class="selo">{v.ramo}</span>
+            <div class="item-video__tela">
+              <Celular class="cel-video" poster={v.poster ?? undefined} video={v.video} alt={`Vídeo de propaganda criado pela Forja: ${v.ramo}`}>
+                <div class="vaga"><span class="vaga__play" aria-hidden="true"></span><p>Vídeo em breve</p></div>
+              </Celular>
+              {v.video && (
+                <button class="som" type="button" data-som aria-pressed="false">
+                  <span class="sr-only">Ligar o som do vídeo: {v.ramo}</span>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor" /><path class="som__onda" d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="2" /><path class="som__x" d="M16 9l5 6M21 9l-5 6" stroke="currentColor" stroke-width="2" /></svg>
+                </button>
+              )}
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+    <p class="container galeria__nota">Os exemplos de energético e hamburgueria usam marcas fictícias. Vídeo, voz e efeitos feitos pelo Estúdio Forja.</p>
+    <div class="galeria__pontos" aria-hidden="true">
+      {VIDEOS_GALERIA.map((_, i) => <button type="button" tabindex="-1" data-ponto={i} class:list={[{ "is-ativo": i === 0 }]}></button>)}
+    </div>
+  </section>}
+
+  <Blocos id="para-que-serve" titulo="Um vídeo, [VÁRIOS] lugares." itens={usos} alt colunas={2} calor={0.35} />
+
+  <ComoFunciona
+    id="como-funciona"
+    titulo="Você conta. A Forja [CRIA]."
+    etapas={etapas}
+    ctaHref={quero}
+    ctaTexto="Quero meus vídeos"
+    waTag="videos-como-funciona"
+    calor={0.45}
+  />
+
+  <CartaoPreco
+    titulo="Do jeito que o seu negócio [PRECISA]."
+    nome="Vídeos de propaganda"
+    rotuloValor="Sob consulta"
+    texto="Vídeo avulso ou pacote mensal. Conte o que precisa e a gente monta a melhor opção."
+    ctaHref={quero}
+    ctaTexto="Quero meus vídeos"
+    waTag="videos-preco"
+  />
+
+  <Fechamento
+    titulo="Seu negócio merece [APARECER]."
+    destaque=""
+    ctaHref={quero}
+    ctaTexto="Quero meus vídeos"
+    waTag="videos-fechamento"
+    inicio={inicio}
+  />
+</Base>
+
+<script>
+  // Som: tocar no botão liga o som daquele vídeo e desliga o dos outros.
+  const botoes = [...document.querySelectorAll<HTMLButtonElement>("[data-som]")];
+  const videoDe = (b: HTMLButtonElement) => b.parentElement!.querySelector<HTMLVideoElement>("video");
+  botoes.forEach((b) => b.parentElement!.querySelector(".celular")?.addEventListener("click", () => b.click()));
+  botoes.forEach((b) =>
+    b.addEventListener("click", () => {
+      const v = videoDe(b);
+      if (!v) return;
+      const ligar = v.muted;
+      botoes.forEach((o) => {
+        const ov = videoDe(o);
+        if (ov) ov.muted = true;
+        o.setAttribute("aria-pressed", "false");
+      });
+      v.muted = !ligar;
+      if (ligar) {
+        if (!v.src && v.dataset.src) v.src = v.dataset.src;
+        v.play().catch(() => {});
+      }
+      b.setAttribute("aria-pressed", String(ligar));
+    }),
+  );
+</script>
+
+<style>
+  /* vídeo 9:16 dentro da tela do celular: inteiro, sem cortar texto do vídeo */
+  .cel-video :global(.celular__tela img),
+  .cel-video :global(.celular__video) {
+    object-fit: contain;
+    object-position: center;
+    background: #05070a;
+  }
+  .vaga {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    gap: 14px;
+    background:
+      radial-gradient(ellipse 80% 50% at 50% 60%, rgba(255, 94, 26, 0.12), transparent 70%),
+      linear-gradient(160deg, #1b242e, #0d1217 70%);
+  }
+  .vaga p {
+    margin: 0;
+    font-size: 0.62rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--aco-medio);
+  }
+  .vaga__play {
+    --c: 10px;
+    width: 64px;
+    height: 64px;
+    background: rgba(255, 94, 26, 0.9);
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath d='M14 8l26 16-26 16z'/%3E%3C/svg%3E") center / 60% no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath d='M14 8l26 16-26 16z'/%3E%3C/svg%3E") center / 60% no-repeat;
+  }
+
+  /* ---------- galeria (mesmo padrão do portfólio) ---------- */
+  .galeria :global(.galeria__titulo) {
+    margin-bottom: 40px;
+    max-width: 14ch;
+  }
+  .galeria__trilho {
+    margin-block: -72px -62px;
+    overflow-x: auto;
+    /* nunca rola na vertical: o dedo que sobe ou desce aqui move a página, não a faixa */
+    overflow-y: hidden;
+    scroll-snap-type: x proximity;
+    overscroll-behavior-x: contain;
+    touch-action: pan-x pan-y;
+    scroll-padding-inline: var(--gutter);
+    scrollbar-width: none;
+    outline: none;
+  }
+  .galeria__trilho::-webkit-scrollbar {
+    display: none;
+  }
+  .galeria__lista {
+    display: flex;
+    gap: 18px;
+    list-style: none;
+    margin: 0;
+    padding: 84px var(--gutter) 70px;
+    width: max-content;
+  }
+  .item-video {
+    width: min(68vw, 270px);
+    scroll-snap-align: start;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+  }
+  .item-video__tela {
+    position: relative;
+    width: 100%;
+  }
+  .item-video :global(.celular) {
+    max-width: none;
+  }
+  .selo {
+    display: inline-block;
+    padding: 5px 9px 4px;
+    font-size: 0.6rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--aco-claro);
+    border: 1px solid var(--aco-linha);
+    background: rgba(15, 20, 26, 0.6);
+  }
+  .som {
+    --c: 8px;
+    position: absolute;
+    right: 16px;
+    bottom: 18px;
+    z-index: 3;
+    display: grid;
+    place-items: center;
+    width: 46px;
+    height: 46px;
+    border: 0;
+    color: var(--branco);
+    background: rgba(15, 20, 26, 0.8);
+    box-shadow: inset 0 0 0 1.5px rgba(255, 94, 26, 0.6);
+    clip-path: polygon(var(--c) 0, 100% 0, 100% calc(100% - var(--c)), calc(100% - var(--c)) 100%, 0 100%, 0 var(--c));
+    cursor: pointer;
+  }
+  .som svg {
+    width: 22px;
+    height: 22px;
+  }
+  .som .som__onda {
+    display: none;
+  }
+  .som[aria-pressed="true"] {
+    color: var(--brasa);
+  }
+  .som[aria-pressed="true"] .som__onda {
+    display: block;
+  }
+  .som[aria-pressed="true"] .som__x {
+    display: none;
+  }
+  .galeria__nota {
+    margin: 18px auto 0;
+    font-size: 0.8rem;
+    line-height: 1.5;
+    color: #8f9aa6;
+  }
+  .galeria__pontos {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 22px;
+  }
+  .galeria__pontos button {
+    width: 26px;
+    height: 4px;
+    padding: 0;
+    border: 0;
+    background: var(--aco-linha);
+    transform: skewX(-45deg);
+    transition: background 0.3s;
+  }
+  .galeria__pontos button.is-ativo {
+    background: var(--brasa);
+  }
+
+  @media (min-width: 900px) {
+    .galeria__trilho {
+      overflow: visible;
+    }
+    .galeria__lista {
+      width: 100%;
+      max-width: calc(var(--max) + var(--gutter) * 2);
+      margin-inline: auto;
+      display: grid;
+      grid-template-columns: repeat(var(--qtd, 4), minmax(0, 300px));
+      justify-content: center;
+      gap: clamp(20px, 2.6vw, 40px);
+    }
+    .item-video {
+      width: auto;
+    }
+    .galeria__pontos {
+      display: none;
+    }
+  }
+  @media (max-width: 899px) {
+    :global(.js) .galeria__trilho [data-reveal] {
+      transform: none;
+    }
+  }
+</style>

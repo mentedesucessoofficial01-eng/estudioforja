@@ -4,7 +4,14 @@
 import Titulo from "./Titulo.astro";
 import IconeWhats from "./IconeWhats.astro";
 import { wa, MENSAGENS } from "../data/site";
-const perguntas: [string, string][] = [
+interface Props {
+  id?: string;
+  titulo?: string;
+  perguntas?: [string, string][];
+  ctaHref?: string;
+  waTag?: string;
+}
+const padrao: [string, string][] = [
   ["Preciso pagar antes de começar?", "Não. Primeiro desenvolvemos seu site e entregamos uma prévia para você navegar e avaliar. O pagamento acontece só depois da sua aprovação."],
   ["E se eu não gostar da prévia?", "Você não é obrigado a aprovar. Se decidir não seguir, não paga nada."],
   ["Já tenho Instagram. Preciso de um site?", "O Instagram é ótimo para quem já te acompanha. O site complementa: organiza suas informações, serviços, localização e contatos num endereço próprio, para quem te procura no Google."],
@@ -17,20 +24,27 @@ const perguntas: [string, string][] = [
   ["O site fica no meu nome?", "Sim. Depois da aprovação e do pagamento, o projeto vai para as suas contas e é publicado no seu domínio. Você mantém o controle."],
   ["Posso alterar o site depois de publicado?", "Sim. Cada pedido de alteração custa R$ 200: você junta tudo o que quer mudar (textos, fotos, preços, horários, contatos, links, itens do cardápio ou serviços) e manda de uma vez. Erros causados pela Forja são corrigidos sem custo. Seções ou páginas novas e mudanças de visual recebem orçamento próprio."],
   ["Meu site vai aparecer em primeiro no Google?", "Ninguém pode garantir posição no Google. O site sai com a estrutura básica de SEO para os buscadores entenderem o conteúdo, mas o resultado depende de vários fatores externos."],
-  ["Quanto tempo demora?", "A prévia fica pronta em até 7 dias úteis depois que a Forja recebe todo o material. Os projetos seguem a ordem de chegada."],
-  ["Vocês fazem loja virtual ou agendamento?", "O serviço padrão é o site de apresentação do negócio. Loja virtual, agendamento e outras funcionalidades especiais são avaliados e orçados à parte."],
+  ["Quanto tempo demora?", "A prévia fica pronta a partir de 4 dias depois de fechar, com todo o material enviado até 2 dias antes da data marcada. Os projetos seguem a ordem de chegada."],
+  ["Vocês fazem loja virtual ou agendamento?", "O serviço padrão é o site de apresentação do negócio. Loja virtual, agendamento e outras funcionalidades especiais são avaliados e orçados à parte. Também fazemos atendente com IA no WhatsApp e vídeos de propaganda: veja em Outros serviços."],
 ];
+const {
+  id = "duvidas",
+  titulo = "Ainda tem alguma [DÚVIDA]?",
+  perguntas = padrao,
+  ctaHref = wa(MENSAGENS.duvida),
+  waTag = "faq",
+} = Astro.props;
 const dadosFaq = {
   "@context": "https://schema.org",
   "@type": "FAQPage",
   mainEntity: perguntas.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })),
 };
 ---
-<section class="secao faq" id="duvidas" aria-labelledby="faq-titulo" style="--calor:0.3">
+<section class="secao faq" id={id} aria-labelledby={`${id}-titulo`} style="--calor:0.3">
   <div class="container faq__grid">
     <div class="faq__lado">
-      <Titulo id="faq-titulo" texto="Ainda tem alguma [DÚVIDA]?" reveal="left" />
-      <a class="btn btn--contorno faq__btn faq__btn--lado" href={wa(MENSAGENS.duvida)} data-wa="faq">
+      <Titulo id={`${id}-titulo`} texto={titulo} reveal="left" />
+      <a class="btn btn--contorno faq__btn faq__btn--lado" href={ctaHref} data-wa={waTag}>
         <IconeWhats /><span>Chamar no WhatsApp</span>
       </a>
     </div>
@@ -45,7 +59,7 @@ const dadosFaq = {
           <div class="item__resposta"><p>{a}</p></div>
         </details>
       ))}
-      <a class="btn btn--contorno faq__btn faq__btn--fim" href={wa(MENSAGENS.duvida)} data-wa="faq">
+      <a class="btn btn--contorno faq__btn faq__btn--fim" href={ctaHref} data-wa={waTag}>
         <IconeWhats /><span>Chamar no WhatsApp</span>
       </a>
     </div>

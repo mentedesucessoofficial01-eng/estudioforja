@@ -1,6 +1,10 @@
 ---
 import Logo from "./Logo.astro";
 import { wa, MENSAGENS } from "../data/site";
+// servico = true: topo das páginas de serviço (atendente, vídeos). Só a logo e "← Voltar ao Estúdio Forja",
+// sem menu e sem o botão do site, para cada página ter um assunto só.
+interface Props { servico?: boolean; base?: string }
+const { servico = false, base = "" } = Astro.props;
 const links = [
   { href: "/#portfolio", texto: "Projetos" },
   { href: "/#como-funciona", texto: "Como funciona" },
@@ -10,9 +14,13 @@ const links = [
 ---
 <header class="topo" data-topo>
   <div class="container topo__barra">
-    <a class="topo__logo" href="/" aria-label="Estúdio Forja, início">
+    <a class="topo__logo" href={`${base}/`} aria-label="Estúdio Forja, início">
       <Logo titulo="Estúdio Forja" />
     </a>
+
+    {servico ? (
+      <a class="topo__voltar" href={`${base}/`}>← Voltar ao Estúdio Forja</a>
+    ) : (<>
 
     <nav class="topo__nav" aria-label="Principal">
       <ul>
@@ -25,16 +33,17 @@ const links = [
       <span class="sr-only">Abrir menu</span>
       <span class="topo__menu-linhas" aria-hidden="true"><i></i><i></i></span>
     </button>
+    </>)}
   </div>
 
-  <div class="menu-celular" id="menu-celular" hidden data-menu>
+  {!servico && <div class="menu-celular" id="menu-celular" hidden data-menu>
     <ul class="container">
       {links.map((l) => <li><a href={l.href} data-menu-link>{l.texto}</a></li>)}
       <li class="menu-celular__cta">
         <a class="btn btn--brasa" href={wa(MENSAGENS.geral)} data-wa="menu"><span>Quero meu site</span></a>
       </li>
     </ul>
-  </div>
+  </div>}
 </header>
 
 <style>
@@ -74,6 +83,21 @@ const links = [
   }
   .topo__nav {
     display: none;
+  }
+  .topo__voltar {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: var(--aco-claro);
+    transition: color 0.2s;
+  }
+  .topo__voltar:hover {
+    color: var(--branco);
   }
   .topo__menu {
     position: relative;
