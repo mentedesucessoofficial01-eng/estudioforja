@@ -9,7 +9,7 @@ import Celular from "../components/Celular.astro";
 import Titulo from "../components/Titulo.astro";
 import Blocos from "../components/Blocos.astro";
 import ComoFunciona from "../components/ComoFunciona.astro";
-import CartaoPreco from "../components/CartaoPreco.astro";
+import Planos from "../components/Planos.astro";
 import Fechamento from "../components/Fechamento.astro";
 import { SITE, SERVICOS, VIDEOS_GALERIA, wa } from "../data/site";
 
@@ -40,6 +40,11 @@ const dados = {
   serviceType: "Produção de vídeos curtos de propaganda com narração e música",
   provider: { "@type": "ProfessionalService", name: SITE.nome, url: SITE.url },
   areaServed: { "@type": "Country", name: "Brasil" },
+  offers: [
+    { "@type": "Offer", name: "1 vídeo", price: "197", priceCurrency: "BRL" },
+    { "@type": "Offer", name: "Pacote 5 vídeos", price: "597", priceCurrency: "BRL" },
+    { "@type": "Offer", name: "Pacote 10 vídeos", price: "997", priceCurrency: "BRL" },
+  ],
 };
 ---
 <Base
@@ -99,14 +104,14 @@ const dados = {
     calor={0.45}
   />
 
-  <CartaoPreco
-    titulo="Do jeito que o seu negócio [PRECISA]."
-    nome="Vídeos de propaganda"
-    rotuloValor="Sob consulta"
-    texto="Vídeo avulso ou pacote mensal. Conte o que precisa e a gente monta a melhor opção."
-    ctaHref={quero}
-    ctaTexto="Quero meus vídeos"
-    waTag="videos-preco"
+  <Planos
+    titulo="Quanto [CUSTA]."
+    inclui="Cada vídeo com roteiro, imagens, narração e música, pronto para postar."
+    planos={[
+      { nome: "1 vídeo", valor: "197", href: wa("Olá! Vim pela página de vídeos e quero 1 vídeo para o meu negócio."), waTag: "videos-preco-1" },
+      { nome: "Pacote 5 vídeos", valor: "597", detalhe: "Sai R$ 119,40 por vídeo", href: wa("Olá! Vim pela página de vídeos e quero o pacote com 5 vídeos."), waTag: "videos-preco-5" },
+      { nome: "Pacote 10 vídeos", valor: "997", detalhe: "Sai R$ 99,70 por vídeo", etiqueta: "Melhor custo", destaque: true, href: wa("Olá! Vim pela página de vídeos e quero o pacote com 10 vídeos."), waTag: "videos-preco-10" },
+    ]}
   />
 
   <Fechamento

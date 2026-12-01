@@ -1,0 +1,159 @@
+---
+// Preço em planos (página de vídeos): 2 a 3 cartões lado a lado no computador, um embaixo do outro no celular.
+// Só um cartão aceso (destaque), para manter "um elemento laranja forte por tela".
+import Titulo from "./Titulo.astro";
+import IconeWhats from "./IconeWhats.astro";
+type Plano = { nome: string; valor: string; detalhe?: string; etiqueta?: string; destaque?: boolean; href: string; waTag: string };
+interface Props {
+  id?: string;
+  titulo: string;
+  planos: Plano[];
+  inclui?: string;
+  ctaTexto?: string;
+}
+const { id = "preco", titulo, planos, inclui, ctaTexto = "Quero este" } = Astro.props;
+---
+<section class="secao planos" id={id} aria-labelledby={`${id}-titulo`} style="--calor:0.66">
+  <div class="container">
+    <Titulo id={`${id}-titulo`} texto={titulo} reveal="up" class="planos__titulo" />
+    {inclui && <p class="planos__inclui" data-reveal="up" style="--i:1"><span class="faisca" aria-hidden="true"></span>{inclui}</p>}
+
+    <ul class="planos__lista" role="list">
+      {planos.map((p, i) => (
+        <li class:list={["plano", { "plano--destaque": p.destaque }]} data-reveal="up" style={`--i:${i}`}>
+          <div class="plano__linha">
+            <h3 class="plano__nome">{p.nome}</h3>
+            {p.etiqueta && <span class="plano__etiqueta">{p.etiqueta}</span>}
+          </div>
+          <p class="plano__valor"><span class="plano__moeda">R$</span>{p.valor}</p>
+          <p class="plano__detalhe">{p.detalhe ?? " "}</p>
+          <a class:list={["btn", p.destaque ? "btn--brasa" : "btn--contorno", "plano__btn"]} href={p.href} data-wa={p.waTag} data-cta-principal={p.destaque ? "" : undefined}>
+            <IconeWhats /><span>{ctaTexto}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .planos :global(.planos__titulo) {
+    max-width: 16ch;
+    margin-bottom: 18px;
+  }
+  .planos__inclui {
+    display: flex;
+    gap: 10px;
+    align-items: baseline;
+    max-width: 52ch;
+    margin: 0 0 40px;
+    color: #c6ced6;
+  }
+  .planos__lista {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 14px;
+  }
+  .plano {
+    --c: 20px;
+    position: relative;
+    isolation: isolate;
+    padding: 26px 22px 24px;
+  }
+  .plano::before,
+  .plano::after {
+    content: "";
+    position: absolute;
+    clip-path: polygon(var(--c) 0, 100% 0, 100% calc(100% - var(--c)), calc(100% - var(--c)) 100%, 0 100%, 0 var(--c));
+    z-index: -1;
+  }
+  .plano::before {
+    inset: 0;
+    background: var(--aco-linha);
+  }
+  .plano::after {
+    inset: 1px;
+    background: linear-gradient(170deg, #19212a, #121820);
+  }
+  /* o plano aceso: mesma borda quente do card de preço do site */
+  .plano--destaque::before {
+    background: linear-gradient(150deg, #ffb347, var(--brasa) 30%, rgba(255, 94, 26, 0.25) 60%, rgba(255, 94, 26, 0.6));
+  }
+  .plano--destaque::after {
+    inset: 1.5px;
+    background:
+      radial-gradient(ellipse 80% 45% at 100% 0%, rgba(255, 94, 26, 0.18), transparent 70%),
+      linear-gradient(180deg, #19212a, #121820);
+  }
+  .plano__linha {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 12px;
+    min-height: 26px;
+    margin-bottom: 10px;
+  }
+  .plano__nome {
+    margin: 0;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--aco-claro);
+  }
+  .plano__etiqueta {
+    --c: 6px;
+    padding: 5px 10px 4px;
+    font-size: 0.6rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--aco-escuro);
+    background: var(--brasa);
+    clip-path: polygon(var(--c) 0, 100% 0, 100% calc(100% - var(--c)), calc(100% - var(--c)) 100%, 0 100%, 0 var(--c));
+  }
+  .plano__valor {
+    margin: 0;
+    font-family: var(--f-titulo);
+    font-size: clamp(4rem, 18vw, 5.2rem);
+    line-height: 0.85;
+    letter-spacing: 0.01em;
+    color: var(--branco);
+  }
+  .plano__moeda {
+    font-size: 0.38em;
+    margin-right: 0.12em;
+    vertical-align: 0.95em;
+    color: var(--aco-claro);
+  }
+  .plano__detalhe {
+    margin: 10px 0 20px;
+    font-size: 0.92rem;
+    color: #c0c8d0;
+  }
+  .plano--destaque .plano__detalhe {
+    color: var(--branco);
+    font-weight: 600;
+  }
+  .plano__btn {
+    width: 100%;
+  }
+
+  @media (min-width: 900px) {
+    .planos__lista {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+      align-items: stretch;
+    }
+    .plano {
+      display: flex;
+      flex-direction: column;
+      padding: 34px 30px 30px;
+    }
+    .plano__btn {
+      margin-top: auto;
+    }
+  }
+</style>
