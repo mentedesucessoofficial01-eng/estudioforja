@@ -11,7 +11,7 @@ import Blocos from "../components/Blocos.astro";
 import ComoFunciona from "../components/ComoFunciona.astro";
 import Planos from "../components/Planos.astro";
 import Fechamento from "../components/Fechamento.astro";
-import { SITE, SERVICOS, VIDEOS_GALERIA, wa } from "../data/site";
+import { SITE, INSTAGRAM, SERVICOS, VIDEOS_GALERIA, wa } from "../data/site";
 
 const quero = wa(SERVICOS.videos.mensagemQuero);
 const inicio = import.meta.env.DEV ? "/" : SITE.url;
@@ -38,7 +38,7 @@ const dados = {
   "@type": "Service",
   name: "Vídeos de propaganda",
   serviceType: "Produção de vídeos curtos de propaganda com narração e música",
-  provider: { "@type": "ProfessionalService", name: SITE.nome, url: SITE.url },
+  provider: { "@type": "ProfessionalService", name: SITE.nome, url: SITE.url, sameAs: [INSTAGRAM.url] },
   areaServed: { "@type": "Country", name: "Brasil" },
   offers: [
     { "@type": "Offer", name: "1 vídeo", price: "197", priceCurrency: "BRL" },

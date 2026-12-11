@@ -3,7 +3,7 @@ import "../styles/global.css";
 import Header from "../components/Header.astro";
 import Flutuante from "../components/Flutuante.astro";
 import Rodape from "../components/Rodape.astro";
-import { SITE, WHATSAPP_NUMERO } from "../data/site";
+import { SITE, WHATSAPP_NUMERO, INSTAGRAM } from "../data/site";
 
 interface Props {
   titulo?: string;
@@ -39,6 +39,7 @@ const dados = {
   image: og,
   description: SITE.descricao,
   slogan: SITE.slogan,
+  sameAs: [INSTAGRAM.url],
   telephone: `+${WHATSAPP_NUMERO}`,
   address: { "@type": "PostalAddress", addressLocality: SITE.cidade, addressRegion: SITE.uf, addressCountry: "BR" },
   areaServed: { "@type": "Country", name: "Brasil" },

@@ -1,6 +1,6 @@
 ---
 import Logo from "./Logo.astro";
-import { wa, MENSAGENS, SITE } from "../data/site";
+import { wa, MENSAGENS, SITE, INSTAGRAM } from "../data/site";
 interface Props { base?: string; voltar?: boolean; waHref?: string }
 const { base = "", voltar = false, waHref = wa(MENSAGENS.geral) } = Astro.props;
 const ano = new Date().getFullYear();
@@ -11,6 +11,10 @@ const ano = new Date().getFullYear();
     <div class="rodape__info">
       <p>{SITE.cidade} ({SITE.uf})</p>
       <p>Atendimento 100% online via <a href={waHref} data-wa="rodape">WhatsApp</a></p>
+      <a class="rodape__insta" href={INSTAGRAM.url} target="_blank" rel="noopener" data-evento="instagram-rodape">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4.2" /><circle cx="17.4" cy="6.6" r="1.1" /></svg>
+        <span>@{INSTAGRAM.usuario}</span>
+      </a>
     </div>
     <nav class="rodape__links" aria-label="Documentos">
       {voltar && <a href={`${base}/`}>← Voltar ao Estúdio Forja</a>}
@@ -50,6 +54,29 @@ const ano = new Date().getFullYear();
   }
   .rodape a:hover {
     color: var(--branco);
+  }
+  .rodape__insta {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    text-decoration: none;
+  }
+  .rodape__insta svg {
+    width: 18px;
+    height: 18px;
+    flex: none;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+  }
+  .rodape__insta circle:last-child {
+    fill: currentColor;
+    stroke: none;
+  }
+  .rodape__insta:hover span {
+    text-decoration: underline;
+    text-underline-offset: 3px;
   }
   .rodape__links {
     display: flex;

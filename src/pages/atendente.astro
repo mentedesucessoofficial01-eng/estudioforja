@@ -10,7 +10,7 @@ import ComoFunciona from "../components/ComoFunciona.astro";
 import CartaoPreco from "../components/CartaoPreco.astro";
 import Faq from "../components/Faq.astro";
 import Fechamento from "../components/Fechamento.astro";
-import { SITE, SERVICOS, wa } from "../data/site";
+import { SITE, INSTAGRAM, SERVICOS, wa } from "../data/site";
 
 const S = SERVICOS.atendente;
 const quero = wa(S.mensagemQuero);
@@ -60,7 +60,7 @@ const dados = {
   "@type": "Service",
   name: "Atendente com IA no WhatsApp",
   serviceType: "Atendimento automático com inteligência artificial no WhatsApp",
-  provider: { "@type": "ProfessionalService", name: SITE.nome, url: SITE.url },
+  provider: { "@type": "ProfessionalService", name: SITE.nome, url: SITE.url, sameAs: [INSTAGRAM.url] },
   areaServed: { "@type": "Country", name: "Brasil" },
   offers: { "@type": "Offer", price: "500", priceCurrency: "BRL", description: "Mensalidade, tudo incluso" },
 };

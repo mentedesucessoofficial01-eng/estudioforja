@@ -13,6 +13,8 @@ export const SITE = {
 
 export const WHATSAPP_NUMERO = "554591164764";
 
+export const INSTAGRAM = { usuario: "estudioforja.official", url: "https://www.instagram.com/estudioforja.official/" };
+
 export const MENSAGENS = {
   geral: "Olá! Vim pelo site da Forja e quero um site para o meu negócio.",
   investimento: "Olá! Vi as condições no site e quero começar.",
