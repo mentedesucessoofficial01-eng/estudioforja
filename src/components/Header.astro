@@ -1,6 +1,6 @@
 ---
 import Logo from "./Logo.astro";
-import { wa, MENSAGENS } from "../data/site";
+import { wa, MENSAGENS, SERVICOS } from "../data/site";
 // servico = true: topo das páginas de serviço (atendente, vídeos). Só a logo e "← Voltar ao Estúdio Forja",
 // sem menu e sem o botão do site, para cada página ter um assunto só.
 interface Props { servico?: boolean; base?: string }
@@ -10,6 +10,13 @@ const links = [
   { href: "/#como-funciona", texto: "Como funciona" },
   { href: "/#preco", texto: "Preço" },
   { href: "/#duvidas", texto: "Dúvidas" },
+];
+// Outros serviços: no computador, "Serviços" corre até o bloco; no celular, atalhos diretos para cada página
+// (quem chega pelo link da bio procurando o atendente ou os vídeos acha com um toque). Menores que os itens do site,
+// para a criação de site continuar sendo o foco.
+const servicos = [
+  { href: import.meta.env.DEV ? SERVICOS.atendente.url : SERVICOS.atendente.urlFutura, texto: "Atendente com IA", id: "atendente" },
+  { href: import.meta.env.DEV ? SERVICOS.videos.url : SERVICOS.videos.urlFutura, texto: "Vídeos de propaganda", id: "videos" },
 ];
 ---
 <header class="topo" data-topo>
@@ -25,6 +32,7 @@ const links = [
     <nav class="topo__nav" aria-label="Principal">
       <ul>
         {links.map((l) => <li><a href={l.href}>{l.texto}</a></li>)}
+        <li><a href="/#outros-servicos">Serviços</a></li>
       </ul>
       <a class="btn btn--pequeno btn--brasa-contorno" href={wa(MENSAGENS.geral)} data-wa="menu"><span>Quero meu site</span></a>
     </nav>
@@ -39,6 +47,12 @@ const links = [
   {!servico && <div class="menu-celular" id="menu-celular" hidden data-menu>
     <ul class="container">
       {links.map((l) => <li><a href={l.href} data-menu-link>{l.texto}</a></li>)}
+      <li class="menu-celular__servicos">
+        <span class="menu-celular__rotulo">Outros serviços</span>
+        <ul>
+          {servicos.map((s) => <li><a href={s.href} data-servico={`menu-${s.id}`}>{s.texto} <span aria-hidden="true">→</span></a></li>)}
+        </ul>
+      </li>
       <li class="menu-celular__cta">
         <a class="btn btn--brasa" href={wa(MENSAGENS.geral)} data-wa="menu"><span>Quero meu site</span></a>
       </li>
@@ -162,6 +176,37 @@ const links = [
     color: var(--branco);
     text-decoration: none;
     border-bottom: 1px solid var(--aco-linha);
+  }
+  .menu-celular__servicos {
+    padding-top: 18px;
+  }
+  .menu-celular__servicos ul {
+    padding: 0;
+  }
+  .menu-celular__rotulo {
+    display: block;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--brasa);
+    margin-bottom: 2px;
+  }
+  .menu-celular .menu-celular__servicos a {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    min-height: 44px;
+    padding: 10px 0;
+    font-family: var(--f-texto);
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: 0;
+    color: var(--aco-claro);
+  }
+  .menu-celular__servicos a span {
+    color: var(--brasa);
   }
   .menu-celular__cta {
     padding-top: 20px;
